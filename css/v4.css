@@ -553,10 +553,11 @@ html.v4-js:not(.v4-reduced) .v4-title__w--given { animation: v4-pan var(--v4-pan
   transition: text-decoration-color var(--v4-t1) var(--v4-ease); }
 .v4-people__names a:hover { text-decoration-color: var(--v4-ink); }
 .v4-people__names a:focus-visible { outline: 2px solid var(--v4-ink); outline-offset: 3px; border-radius: 2px; }
-.v4-people sup { font: 500 0.6em/0 var(--v4-sans); margin-left: 2px; color: var(--v4-ink-3); letter-spacing: 0.02em; }
+.v4-people sup { font: 500 0.7em/0 var(--v4-sans); margin-left: 2px; color: var(--v4-ink-3); letter-spacing: 0.02em; }
 .v4-people__roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; margin: 12px 0 0;
   font: 400 13.5px/1.4 var(--v4-sans); color: var(--v4-ink-3); }
-.v4-people__roles sup { margin: 0 3px 0 0; }
+.v4-people__roles sup { font-size: 1em; margin: 0 3px 0 0; }
+.v4-people .v4-sec { font-size: 0.75em; position: relative; top: -0.3em; }  /* § is drawn much larger than ‡ in the sans face */
 .v4-people__orgs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 64px; margin: clamp(22px, 3.2vh, 30px) 0 0; }
 .v4-people__orgs li { display: flex; align-items: flex-start; gap: 6px; }
 .v4-people__orgs sup { font-size: 12px; line-height: 1; margin: 2px 0 0; }
