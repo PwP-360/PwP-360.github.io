@@ -1,0 +1,303 @@
+/* showcase-reel.css - scene "showcase": PwP's 360-degree outputs as a panorama reel.
+ * Two full-bleed rows of tiles drift past like film strips; between them one screen plays one clip at a time and,
+ * between clips, curls the panorama into a closed ring and unrolls the next one (js/showcase-reel.js).
+ * Screen size: --sc-k of the largest size that fits between the two rows (so a 1024-wide clip is never blown up on a
+ * large window), but never below --sc-floor where the window has room for that: on short or narrow windows the
+ * largest size is small already and is kept.
+ * Landscape windows >= 960 px: the headline and the sentence form a column beside the screen; column and screen are
+ * one unit that spans the page frame (the headline on the frame's left edge, the screen and its slate on its right
+ * edge), so the section shares the page's one left edge. The column spans exactly the picture: the headline's cap
+ * line on the picture's top edge, the sentence's last baseline on its foot.
+ * Other windows keep one column: headline, sentence, (row,) screen, row.
+ */
+
+.v4-showcase {
+  --sc-tile-h: clamp(92px, 12.4vh, 146px);      /* tile = 2 : 1 ERP, 512 x 256 source cells */
+  --sc-gap: 10px;
+  --sc-row-pad: 12px;                           /* room for a lifted tile and its shadow */
+  /* the largest screen: as large as fits between the two rows on one screen (with the reel's band under them),
+     never above 1.22 x a 1024-wide ERP ... */
+  --sc-feat-full: min(1248px, max(560px, calc((100svh - 2 * var(--sc-tile-h) - 4 * var(--sc-row-pad) - 128px) * 2)));
+  /* ... the share of it the screen takes, and the width below which that share is not applied */
+  --sc-k: 0.75;
+  --sc-floor: 720px;
+  /* what hangs under the picture: the clip marks and the slate (see .v4-showcase-time / -slate / -feature) */
+  --sc-time-h: 20px;
+  --sc-time-top: calc(var(--v4-mark-off) + 8px);
+  --sc-slate-h: var(--v4-ctl-h, 40px);          /* the slate's square buttons: the page's one control height */
+  /* landscape: air between the rows and the unit (with the row's own 12 px: 56 px on a 900 px tall window, less on
+     shorter ones, where the rows, the screen and the slate must still fit on one screen) */
+  --sc-feat-top: clamp(12px, 15svh - 91px, 44px);
+  --sc-feat-bottom: var(--sc-feat-top);
+}
+
+/* ------------------------------------------------------------ the stage: a column (phones, tablets, tall windows) */
+.v4-showcase-stage { position: relative; }
+.v4-showcase-plate {
+  max-width: calc(var(--v4-max) + 2 * var(--v4-gutter));
+  margin: 0 auto var(--v4-s4); padding: 0 var(--v4-gutter);
+}
+.v4-showcase-head { margin-bottom: var(--v4-s4); }
+.v4-showcase-l { display: block; }
+.v4-showcase-say { max-width: 44ch; }
+.v4-showcase-mid { max-width: var(--v4-max); margin: 0 auto; padding: 0 var(--v4-gutter); }
+
+/* ------------------------------------------------------------ the rows (full bleed) */
+.v4-showcase-row {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sc-row-pad) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.v4-showcase-track {
+  display: flex;
+  gap: var(--sc-gap);
+  width: max-content;
+  will-change: transform;
+}
+.v4-showcase-tile {
+  position: relative;
+  flex: none;
+  display: block;
+  width: calc(var(--sc-tile-h) * 2);
+  height: var(--sc-tile-h);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--v4-paper-2);
+  box-shadow: 0 1px 0 rgba(20, 21, 24, 0.05), 0 14px 26px -20px rgba(20, 21, 24, 0.55);
+  transform: translateZ(0);
+  transition: transform var(--v4-t2) var(--v4-ease), box-shadow var(--v4-t2) var(--v4-ease);
+  cursor: pointer;
+}
+.v4-showcase-tile > img, .v4-showcase-tile > canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.v4-showcase-tile > canvas { opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); }
+.v4-showcase-tile.is-live > canvas { opacity: 1; }
+/* the dataset's name: the page's one label on a picture (600 12.5 px / 1.2, 6 / 9 px padding, 10 px in from the top-left
+   corner, no shadow), light = neutral; legible on sky, on a white roof, at night. The datasets' own casing, as on
+   the slates. */
+.v4-showcase-tag {
+  position: absolute; left: 10px; top: 10px; z-index: 1; max-width: calc(100% - 20px);
+  display: flex; align-items: flex-start;
+  padding: 6px 9px;
+  background: rgba(251, 250, 248, 0.94); color: var(--v4-ink);
+  font: 600 12.5px/1.2 var(--v4-sans); text-align: left;
+  pointer-events: none;
+}
+.v4-showcase-tag > span { white-space: nowrap; }
+.v4-showcase-tile:hover, .v4-showcase-tile:focus-visible {
+  transform: translateY(-7px) scale(1.05);
+  box-shadow: 0 2px 0 rgba(20, 21, 24, 0.05), 0 26px 38px -20px rgba(20, 21, 24, 0.7);
+  z-index: 2;
+}
+.v4-showcase-tile:focus-visible { outline: 2px solid var(--v4-ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--v4-paper); }
+/* the clip on the screen: an ink bar under its tile, as in Step inside and Versus (never a frame: a frame reads as given) */
+.v4-showcase-tile.is-on { box-shadow: 0 7px 0 -4px var(--v4-ink), 0 14px 26px -20px rgba(20, 21, 24, 0.55); }
+.v4-showcase-tile.is-on:hover { box-shadow: 0 7px 0 -4px var(--v4-ink), 0 26px 38px -20px rgba(20, 21, 24, 0.7); }
+
+/* ------------------------------------------------------------ the screen */
+.v4-showcase-feature {
+  --sc-big: min(100%, var(--sc-feat-full));
+  width: max(calc(var(--sc-big) * var(--sc-k)), min(var(--sc-big), var(--sc-floor)));
+  margin: 6px auto 4px;
+}
+.v4-showcase-gate {
+  --v4-ar: 2 / 1; background: var(--v4-paper-2);
+  transition: box-shadow var(--v4-t3) var(--v4-ease-io), background-color var(--v4-t3) var(--v4-ease-io);
+}
+.v4-showcase-feature .v4-marks { transition: opacity var(--v4-t3) var(--v4-ease-io); }
+/* while the ring turns (its first unroll and every change between clips) it stands on the page itself: the screen's
+   box and its shadow step back until the next clip lies flat again, then fade back in (0.9 s). The frame stays: the
+   crop marks (and the slate under them) keep their full ink throughout, only the picture rolls. On the first unroll
+   and on every change the box steps back at once, in the frame the ring appears or the picture starts to curl (no box
+   fading out under the ring). */
+.v4-showcase.is-gl[data-phase="intro"] .v4-showcase-gate,
+.v4-showcase.is-gl[data-phase="change"] .v4-showcase-gate { background-color: var(--v4-paper); box-shadow: none; transition-duration: 0s; }
+.v4-showcase-gate > .v4-showcase-poster,
+.v4-showcase-gate > .v4-showcase-v,
+.v4-showcase-gate > .v4-showcase-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v4-showcase-v { background: transparent; opacity: 0; }
+.v4-showcase.is-gl .v4-showcase-poster { opacity: 0; }   /* WebGL opens on the closed ring, not on a flat frame */
+.v4-showcase-gl { opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); }
+.v4-showcase.is-gl .v4-showcase-gl.is-drawn { opacity: 1; }
+/* without WebGL the two videos cross-fade */
+.v4-showcase.is-flat .v4-showcase-v { transition: opacity 0.9s var(--v4-ease-io), transform 1.2s var(--v4-ease); transform: scale(1.015); }
+.v4-showcase.is-flat .v4-showcase-v.is-front { opacity: 1; transform: none; }
+
+/* the clip timeline: one short thick bar per clip with gaps, the current one fills as it plays (deliberately unlike
+   the page reel at the bottom edge, a hairline with seam ticks) */
+.v4-showcase-time {
+  display: flex; gap: 6px; margin-top: var(--sc-time-top);
+}
+.v4-showcase-seg {
+  --sc-rest: rgba(20, 21, 24, 0.13);
+  position: relative; flex: 1 1 0; min-width: 0; height: var(--sc-time-h); padding: 0; border: 0; background: transparent;
+  cursor: pointer;
+}
+.v4-showcase-seg::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px;
+  background: linear-gradient(90deg, var(--v4-ink) var(--p, 0%), var(--sc-rest) var(--p, 0%));
+}
+.v4-showcase-seg:hover { --sc-rest: rgba(20, 21, 24, 0.3); }
+.v4-showcase-seg:active { --sc-rest: rgba(20, 21, 24, 0.4); }
+.v4-showcase-seg[aria-current="true"] { --sc-rest: rgba(20, 21, 24, 0.22); }
+.v4-showcase-seg[aria-current="true"]::before {   /* the clip on the screen: its played part in the accent */
+  background: linear-gradient(90deg, var(--v4-accent) var(--p, 0%), var(--sc-rest) var(--p, 0%));
+}
+.v4-showcase-seg span {
+  position: absolute; bottom: calc(50% + 5px); left: 50%; transform: translateX(-50%);   /* between the picture and the bars */
+  padding: 3px 7px; background: var(--v4-ink); color: var(--v4-paper);
+  font-size: var(--v4-fs-xs); line-height: 1.2; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity var(--v4-t1) var(--v4-ease);
+}
+.v4-showcase-seg:first-child span { left: 0; transform: none; }
+.v4-showcase-seg:last-child span { left: auto; right: 0; transform: none; }
+.v4-showcase-seg:hover span, .v4-showcase-seg:focus-visible span { opacity: 1; }
+
+.v4-showcase-slate { margin-top: 2px; min-height: var(--sc-slate-h); align-items: center; }
+.v4-showcase-ctl { display: inline-flex; align-items: center; gap: 6px; }
+.v4-showcase-count { margin-right: 8px; color: var(--v4-ink-3); }
+.v4-showcase-btn {
+  display: inline-grid; place-items: center; flex: none; width: var(--sc-slate-h); height: var(--sc-slate-h); padding: 0;
+  border: 1px solid var(--v4-line-2); background: transparent; color: var(--v4-ink);
+  transition: background var(--v4-t1) var(--v4-ease), border-color var(--v4-t1) var(--v4-ease);
+}
+.v4-showcase-btn:hover { border-color: var(--v4-ink); background: var(--v4-press); }
+.v4-showcase-btn:active { background: var(--v4-press-2); }
+.v4-showcase-btn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.v4-showcase-pause svg { fill: currentColor; stroke: none; }
+
+/* the tiles' source video: decoded, never shown */
+.v4-showcase-srcbox { position: absolute; left: 0; top: 0; width: 2px; height: 2px; overflow: hidden; opacity: 0.01; pointer-events: none; }
+.v4-showcase-srcbox video { width: 2px; height: 2px; }
+
+/* ------------------------------------------------------------ landscape >= 960 px: one unit, text | screen */
+@media (min-width: 960px) and (min-aspect-ratio: 5/4) {
+  .v4-showcase-stage {
+    --sc-frame: min(100% - 2 * var(--v4-gutter), var(--v4-max));          /* the page frame's inner width */
+    --sc-col-gap: clamp(40px, 3vw, 56px);                                  /* text -> screen (clear of the crop marks) */
+    --sc-text-min: 280px;                                                  /* the headline's longer line fits */
+    --sc-big: min(var(--sc-frame), var(--sc-feat-full));
+    /* the screen as in the column (share, floor); on squarish windows a little less, so the text keeps its column */
+    --sc-w: min(max(calc(var(--sc-big) * var(--sc-k)), min(var(--sc-big), var(--sc-floor))),
+                calc(var(--sc-frame) - var(--sc-col-gap) - var(--sc-text-min)));
+    /* the column: what the frame leaves beside the screen, so the unit spans the page frame at every width (the
+       headline on the frame's left edge like every other section's, the screen and its slate on the right edge);
+       the sentence keeps its own measure inside it */
+    --sc-text: calc(var(--sc-frame) - var(--sc-col-gap) - var(--sc-w));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--sc-text) var(--sc-col-gap) var(--sc-w) minmax(0, 1fr);
+    grid-template-areas: "row0 row0 row0 row0 row0" ". plate . feat ." "row1 row1 row1 row1 row1";
+  }
+  .v4-showcase-row[data-row="0"] { grid-area: row0; }
+  .v4-showcase-row[data-row="1"] { grid-area: row1; }
+  .v4-showcase-mid { grid-area: feat; min-width: 0; max-width: none; margin: 0; padding: 0; }
+  .v4-showcase-feature { width: 100%; margin: var(--sc-feat-top) 0 var(--sc-feat-bottom); }
+  /* the column spans the picture only: it stretches with the row and keeps clear of what hangs under the picture */
+  .v4-showcase-plate {
+    grid-area: plate; min-width: 0; max-width: none;
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--v4-s5);
+    margin: var(--sc-feat-top) 0 0;
+    padding: 0 0 calc(var(--sc-time-top) + var(--sc-time-h) + 2px + var(--sc-slate-h) + var(--sc-feat-bottom));
+  }
+  .v4-showcase-head { margin: 0.035em 0 0; }                             /* cap line on the picture's top edge */
+  .v4-showcase-say { max-width: 34ch; margin-bottom: -0.37em; }          /* last baseline on the picture's foot */
+}
+
+/* ------------------------------------------------------------ reduced motion: a still grid */
+.v4-showcase.is-grid .v4-showcase-stage { display: block; }
+.v4-showcase.is-grid .v4-showcase-stage > :not(.v4-showcase-plate) { display: none; }
+.v4-showcase.is-grid .v4-showcase-plate {
+  display: block; max-width: calc(var(--v4-max) + 2 * var(--v4-gutter)); margin: 0 auto; padding: 0 var(--v4-gutter);
+}
+.v4-showcase.is-grid .v4-showcase-head { margin: 0 0 var(--v4-s4); }
+.v4-showcase.is-grid .v4-showcase-say { max-width: 44ch; margin: 0; }
+.v4-showcase-gridwrap[hidden] { display: none; }
+.v4-showcase-gridwrap { margin-top: clamp(20px, 3vh, 32px); }
+.v4-showcase-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+}
+.v4-showcase-grid .v4-showcase-tile { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+
+/* ------------------------------------------------------------ the larger view (dialog) */
+.v4-showcase-dlg {
+  /* <= 1.1 x the clip's own width (--sc-src-w, set from the data when a clip opens) */
+  width: min(calc(var(--sc-src-w, 1024px) * 1.055 + 44px), calc(100vw - 24px)); max-width: none;
+  max-height: calc(100svh - 24px);
+  padding: 16px 22px 18px; border: 0; background: var(--v4-paper); color: var(--v4-ink-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
+  overflow: auto;
+}
+.v4-showcase-dlg::backdrop { background: rgba(243, 241, 236, 0.9); }
+/* it opens with a short fade and rise (240 ms) and closes with a quicker fade (160 ms, .is-closing set by the
+   script before it closes); nothing moves under reduced motion */
+html.v4-js:not(.v4-reduced) .v4-showcase-dlg[open] { animation: sc-dlg-in 240ms var(--v4-ease) both; }
+html.v4-js:not(.v4-reduced) .v4-showcase-dlg[open]::backdrop { animation: sc-fade-in 240ms var(--v4-ease) both; }
+html.v4-js:not(.v4-reduced) .v4-showcase-dlg.is-closing { animation: sc-dlg-out 160ms var(--v4-ease-io) both; }
+html.v4-js:not(.v4-reduced) .v4-showcase-dlg.is-closing::backdrop { animation: sc-fade-out 160ms var(--v4-ease-io) both; }
+@keyframes sc-dlg-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes sc-dlg-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(6px); } }
+@keyframes sc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .v4-showcase-dlg[open], .v4-showcase-dlg[open]::backdrop, .v4-showcase-dlg.is-closing,
+  .v4-showcase-dlg.is-closing::backdrop { animation: none !important; }
+}
+.v4-showcase-dlg__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.v4-showcase-dlg__t { font-size: var(--v4-fs-xs); color: var(--v4-ink-3); line-height: 1.45; }
+.v4-showcase-dlg__t b { color: var(--v4-ink); font-weight: 600; }
+.v4-showcase-dlg__x { min-height: var(--v4-ctl-h, 40px); padding: 0 14px; }
+.v4-showcase-dlg__fig { width: min(100%, calc(var(--sc-src-w, 1024px) * 1.055), calc((100svh - 180px) * 2)); margin: 0 auto; }
+.v4-showcase-dlg__fig .v4-gate { --v4-ar: 2 / 1; }
+.v4-showcase-dlg__tp { margin-top: calc(var(--v4-mark-off) + 10px); }
+.v4-showcase-dlg__nav { display: inline-flex; gap: 6px; }
+.v4-showcase-dlg__pan, .v4-showcase-dlg__hint { display: none; }    /* phones only (below) */
+
+/* ------------------------------------------------------------ coarse pointers: 44 px to tap */
+/* the clip marks take the tap over 44 px (the bars stay 6 px, centred); the row starts 12 px higher, so the bars keep
+   their place under the picture. The slate's buttons follow --v4-ctl-h (44 px here). */
+@media (pointer: coarse) {
+  .v4-showcase { --sc-time-h: 44px; --sc-time-top: calc(var(--v4-mark-off) - 4px); }
+}
+
+/* ------------------------------------------------------------ phones */
+@media (max-width: 719px) {
+  .v4-showcase { --sc-tile-h: 86px; --sc-gap: 8px; --sc-row-pad: 12px; }
+  .v4-showcase-tag { top: 6px; left: 6px; max-width: calc(100% - 12px); font-size: 12px; }
+  .v4-showcase-plate { margin-bottom: calc(var(--v4-mark-off) + var(--v4-s4)); }
+  .v4-showcase-say { max-width: none; }
+  .v4-showcase-row[data-row="0"] { display: none; }
+  .v4-showcase-feature { width: 100%; margin-top: 0; }
+  .v4-showcase-row { -webkit-mask-image: none; mask-image: none; }
+  .v4-showcase-slate { flex-direction: row; flex-wrap: wrap; }
+  .v4-showcase-what { flex: 1 1 100%; }
+  .v4-showcase-ctl { margin-left: 0; }
+  .v4-showcase-time { gap: 3px; }
+  .v4-showcase-seg span { display: none; }
+  .v4-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* the larger view on a phone: the full width, the clip as a strip 260 px tall (520 px for the whole 360 degrees)
+     that is dragged round and wraps at the back seam; the flat 2 : 1 frame would be smaller than the screen on the
+     page */
+  .v4-showcase-dlg { width: 100%; max-width: 100%; max-height: 100%; margin: auto 0; padding: 14px 0 16px; }
+  .v4-showcase-dlg__bar { padding: 0 var(--v4-gutter); margin-bottom: 14px; }
+  .v4-showcase-dlg__fig { width: 100%; }
+  .v4-showcase-dlg__fig .v4-gate { aspect-ratio: auto; height: 260px; box-shadow: none; }
+  .v4-showcase-dlg__fig .v4-marks { display: none; }
+  .v4-showcase-dlg__v { opacity: 0; }
+  .v4-showcase-dlg__pan { display: block; z-index: 1; cursor: grab; touch-action: pan-y; }
+  .v4-showcase-dlg__pan:active { cursor: grabbing; }
+  .v4-showcase-dlg__pan:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+  .v4-showcase-dlg__hint {
+    position: absolute; left: 50%; bottom: 10px; z-index: 2; transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px;
+    background: rgba(251, 250, 248, 0.94); color: var(--v4-ink);
+    font: 600 12px/1.2 var(--v4-sans); white-space: nowrap;
+    pointer-events: none; transition: opacity var(--v4-t2) var(--v4-ease);
+  }
+  .v4-showcase-dlg__hint svg { width: 17px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .v4-showcase-dlg.is-turned .v4-showcase-dlg__hint { opacity: 0; }
+  .v4-showcase-dlg__tp { margin-top: 12px; padding: 0 var(--v4-gutter); }
+}

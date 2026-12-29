@@ -1,0 +1,367 @@
+/* scene-look.css - scenes "Step inside" (#inside, v4-inside-*) and "Versus" (#versus, v4-versus-*).
+ * Built on the v4 primitives (screen, gate, slate, switch, transport, key). Grammar: GIVEN = red-orange dashed,
+ * CAMERA SEAM = magenta dashed, BLACK = never observed / never given, GENERATED = the picture itself, no outline.
+ * A chosen thumbnail is marked below it, never framed (a frame would read as "given"). */
+
+/* =============================================================== STEP INSIDE */
+.v4-inside-top {
+  display: flex; flex-direction: column; align-items: center; gap: var(--v4-s4);
+  margin: 0 auto var(--v4-head-gap, clamp(24px, 4vh, 44px)); text-align: center;   /* the page's one heading gap */
+}
+/* two lines that never split ("Step inside." / "Drag to look around."); one line from 1280 px up (as Any view's), so
+   headline, window and filmstrip share the first screen */
+.v4-inside-head { max-width: 22ch; }
+.v4-inside-line { white-space: nowrap; }
+@media (min-width: 1280px) { .v4-inside-head { max-width: none; } }
+
+/* 480 px: a 110-degree Perspective view then draws the ERP's centre at 1.03 x its own pixel density, and the zoom
+   stops at 1.1 x. Wide screens: the window and its deck (map, projection, transport) side by side. */
+.v4-inside-stage { max-width: 480px; margin: 0 auto; }
+.v4-inside-win {
+  --v4-ar: 3 / 2;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.v4-inside-win.is-dragging { cursor: grabbing; }
+.v4-inside-win.is-flat { cursor: default; }
+.v4-inside-win:focus-visible { outline: 2px solid var(--v4-ink); outline-offset: 6px; box-shadow: var(--v4-shadow); }
+.v4-inside-cv { opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); }
+.v4-inside-win.is-drawn .v4-inside-cv { opacity: 1; }
+.v4-inside-flat { display: none; }
+.v4-inside-win.is-flat .v4-inside-flat { display: block; }
+.v4-inside-hint {
+  position: absolute; left: 50%; bottom: 14px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 11px 7px 10px;
+  background: rgba(12, 12, 14, 0.46); color: #fff;
+  font-size: 12.5px; line-height: 1; font-weight: 600; white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity var(--v4-t3) var(--v4-ease), transform var(--v4-t3) var(--v4-ease);
+}
+.v4-inside-hint svg { width: 24px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html.v4-js:not(.v4-reduced) .v4-inside-hint svg { animation: v4-inside-sway 2.8s var(--v4-ease-io) infinite; }
+@keyframes v4-inside-sway { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+.v4-inside-win.is-used .v4-inside-hint, .v4-inside-win:not(.is-drawn):not(.is-flat) .v4-inside-hint { opacity: 0; transform: translate(-50%, 6px); }
+.v4-inside-win.is-flat .v4-inside-hint { opacity: 1; transform: translateX(-50%); }
+.v4-inside-win.is-flat .v4-inside-hint svg { display: none; }
+.v4-inside-look { font-variant-numeric: lining-nums tabular-nums; }
+/* at rest the read-out is empty (the pressed projection button already names the view); the view's angles come in
+   while the viewer turns or zooms and fade out a second later (the script sets .is-live) */
+.v4-inside-look__a { opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); }
+.v4-inside-look.is-live .v4-inside-look__a { opacity: 1; transition-duration: var(--v4-t1); }
+.v4-inside-what { text-wrap: balance; }
+/* phones: the dataset (left) and the angles (below it) take a line each: both are held, so the angles coming in never
+   move what is below; from 720 px up the window is >= 480 px wide and both share one line */
+.v4-inside-screen > .v4-slate { min-height: calc(2.9em + var(--v4-s2)); }
+@media (min-width: 720px) { .v4-inside-screen > .v4-slate { min-height: 1.45em; } }
+/* a cut between clips: a short dip, like a splice */
+html.v4-js:not(.v4-reduced) .v4-inside-stage.is-cut .v4-inside-win { animation: v4-inside-cut 0.6s var(--v4-ease) both; }
+@keyframes v4-inside-cut { 0% { filter: brightness(1); } 18% { filter: brightness(1.55) saturate(0.35); } 100% { filter: none; } }
+
+.v4-inside-deck {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start;
+  gap: var(--v4-s4) var(--v4-s6);
+  max-width: 320px;
+  margin-top: var(--v4-s5);
+}
+@media (min-width: 960px) {
+  /* the window's width, its gap to the deck and the span of window + gap + deck: on the stage and on the filmstrip,
+     whose edges stand on the window's left and the deck's right (a 480 px window for every clip) */
+  .v4-inside-stage, .v4-inside-strip {
+    --v4-inside-w: 480px;
+    --v4-inside-gap: clamp(36px, 4vw, 64px);
+    --v4-inside-span: calc(var(--v4-inside-w) + var(--v4-inside-gap) + 320px);
+    --v4-inside-hl: 2;                 /* headline lines */
+  }
+  .v4-inside-stage {
+    max-width: none;
+    display: grid; grid-template-columns: var(--v4-inside-w) 320px; justify-content: center; align-items: start;
+    column-gap: var(--v4-inside-gap);
+  }
+  /* the deck shares the window's top and bottom edges (the slate hangs below both): the map's top on the window's top,
+     the transport's foot on the window's foot, whatever the window's size (3 : 2, so its height is w x 2 / 3) */
+  .v4-inside-deck { margin-top: 0; height: calc(var(--v4-inside-w) * 2 / 3); align-content: space-between; }
+  /* the window is 480 x 320 for every clip, 3840-px ones too; the zoom limit and the sampling follow the window's
+     real width, so the density rule holds */
+}
+@media (min-width: 1280px) {
+  .v4-inside-stage, .v4-inside-strip { --v4-inside-hl: 1; }
+}
+.v4-inside-map {
+  position: relative; aspect-ratio: 2 / 1; overflow: hidden;
+  background: var(--v4-paper-2);
+  cursor: crosshair; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+}
+.v4-inside-map video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.v4-inside-foot { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.v4-inside-foot path {
+  fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1.2px rgba(0, 0, 0, 0.85));
+}
+.v4-inside-map.is-all::after {            /* little planet: the whole frame is in view */
+  content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1.6px #fff, inset 0 0 0 2.6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.v4-inside-mapcap { margin-top: 8px; }
+/* the projection switch spans the column, its three parts equal (as wide as the map above it) */
+.v4-inside-ctl { display: grid; gap: var(--v4-s4); justify-items: stretch; }
+.v4-inside-ctl .v4-switch { display: flex; }
+.v4-inside-ctl .v4-switch > button { flex: 1 1 0; justify-content: center; }
+.v4-inside-transport { width: 100%; }
+.v4-inside-transport .v4-scrub { min-width: 120px; }
+
+/* the filmstrip: frames that roll (each one is a whole 360-degree frame, so it wraps) */
+.v4-inside-strip {
+  position: relative;
+  display: flex; gap: 14px;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-top: clamp(30px, 5vh, 56px);
+  padding: 24px max(var(--v4-gutter), calc((100% - var(--v4-max)) / 2)) 26px;
+  /* one solid hairline over the strip, the frame's width (dashes on this page mean given or seam); it stays put while
+     the frames scroll under it */
+  background: linear-gradient(var(--v4-line), var(--v4-line)) 50% 0 / min(calc(100% - 2 * var(--v4-gutter)), var(--v4-max)) 1px no-repeat;
+  cursor: grab;
+}
+.v4-inside-strip::-webkit-scrollbar { display: none; }
+/* soft edges where more frames wait (set by the script) */
+.v4-inside-strip.is-more-r, .v4-versus-strip.is-more-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
+}
+.v4-inside-strip.is-more-l, .v4-versus-strip.is-more-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px);
+  mask-image: linear-gradient(90deg, transparent, #000 56px);
+}
+.v4-inside-strip.is-more-l.is-more-r, .v4-versus-strip.is-more-l.is-more-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+.v4-inside-strip.is-dragging { cursor: grabbing; }
+.v4-inside-strip.is-dragging .v4-inside-pick { pointer-events: none; }
+.v4-inside-pick {
+  flex: none; display: grid; align-content: start; gap: 12px; width: 232px; padding: 0;   /* a name wrapping to two lines never lowers the others */
+  border: 0; background: none; text-align: left; color: var(--v4-ink-3);
+}
+/* tablets: the frames share the page frame's width (232 px at most, 176 px at least; below that the strip scrolls), so
+   the last one never reaches past the hairline */
+@media (min-width: 720px) {
+  .v4-inside-pick { flex: 1 1 0; width: auto; min-width: 176px; max-width: 232px; }
+}
+/* side by side (>= 960 px): the strip spans window + deck (--v4-inside-span), its hairline too, the six frames share
+   it; a little closer under the slate, so the whole strip shares the first screen with the window */
+@media (min-width: 960px) {
+  .v4-inside-strip {
+    margin-top: clamp(22px, 3vh, 36px);
+    padding-top: 20px;
+    padding-left: max(var(--v4-gutter), calc((100% - var(--v4-inside-span)) / 2));
+    padding-right: max(var(--v4-gutter), calc((100% - var(--v4-inside-span)) / 2));
+    background-size: min(calc(100% - 2 * var(--v4-gutter)), var(--v4-inside-span)) 1px;
+  }
+  .v4-inside-strip .v4-inside-pick { min-width: 120px; }
+}
+.v4-inside-pick__ph {
+  position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden;
+  background: var(--v4-paper-2);
+  /* not chosen: the pixels stay opaque (never a milky wash, as if the output were foggy); only some colour is held
+     back; hover, focus and the chosen one: full colour */
+  filter: grayscale(0.45) contrast(0.97);
+  transition: filter var(--v4-t2) var(--v4-ease), box-shadow var(--v4-t2) var(--v4-ease);
+}
+.v4-inside-pick__roll {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 200%;
+  background-repeat: repeat-x; background-size: 50% 100%; background-position: 0 0;
+}
+.v4-inside-pick:hover .v4-inside-pick__ph, .v4-inside-pick:focus-visible .v4-inside-pick__ph { filter: none; }
+.v4-inside-pick:active .v4-inside-pick__ph { filter: brightness(0.9); transition-duration: var(--v4-t1); }   /* pressed */
+.v4-inside-pick[aria-checked="true"] .v4-inside-pick__ph { filter: none; box-shadow: 0 5px 0 -3px var(--v4-ink); }   /* a 2 px rule, as every chosen tab */
+html.v4-js:not(.v4-reduced) .v4-inside-pick[aria-checked="true"] .v4-inside-pick__roll,
+html.v4-js:not(.v4-reduced) .v4-inside-pick:hover .v4-inside-pick__roll { animation: v4-inside-roll 36s linear infinite; }
+@keyframes v4-inside-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.v4-inside-pick__cap { display: grid; gap: 2px; font-size: var(--v4-fs-xs); line-height: 1.3; }
+.v4-inside-pick__cap b { color: var(--v4-ink-2); font-weight: 600; font-size: 13.5px; }
+.v4-inside-pick[aria-checked="true"] .v4-inside-pick__cap b { color: var(--v4-ink); }
+.v4-inside-pick:focus-visible { outline-offset: 6px; }
+
+/* =============================================================== VERSUS */
+/* the big tabs' size and the padding over their words, known to the headline's row too. The tabs are Numbers' tabs
+   (css/scene-proof.css): the page's heading gap runs from the headline to the tabs' box, their words 6 px into it, so
+   the two rows of big tabs sit alike (1440 x 900: box 36, words 42); on coarse pointers the box grows upwards to
+   44 px (more padding over the words, the words stay on the rule) */
+.v4-versus-top, .v4-versus { --v4-versus-tab-fs: clamp(21px, 2vw, 30px); --v4-versus-tab-pt: 6px; }
+.v4-versus-top {
+  align-items: end; row-gap: var(--v4-s4);
+  margin-bottom: var(--v4-head-gap, clamp(24px, 4vh, 44px));
+}
+/* left, on the frame's left edge, as every section's headline but the centred one of Step inside */
+.v4-versus-head { grid-column: 1 / -1; grid-row: 1; justify-self: start; text-align: left; }
+
+.v4-versus {
+  position: relative;
+  /* thumbnail width: a fixed share of the player's width, so the row keeps its proportions at every size */
+  --v4-versus-tw: clamp(88px, calc(var(--v4-versus-gw, 1100px) * 0.085), 128px);
+}
+.v4-versus:focus { outline: none; }
+/* the headline and every control above and below the panels take the panels' own width (--v4-versus-gw, set by the
+   script: the frame's width), so each left and right edge in the section is the edge of a picture */
+.v4-versus-top, .v4-versus-bar, .v4-versus-sub, .v4-versus-tools {
+  max-width: var(--v4-versus-gw, none); margin-left: 0; margin-right: auto;
+}
+/* one row above the panels: what is compared (tabs) */
+.v4-versus-bar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px;
+  border-bottom: 1px solid var(--v4-line);
+}
+.v4-versus-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.8vw, 44px); }
+/* the page's big tabs (as Numbers' tables): one size, one 2 px rule */
+.v4-versus-tabs [role="tab"] {
+  position: relative; padding: var(--v4-versus-tab-pt) 0 13px; border: 0; background: none;
+  font-family: var(--v4-display); font-stretch: 75%; font-weight: 650;
+  font-size: var(--v4-versus-tab-fs); line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+  color: var(--v4-ink-q);              /* not chosen, still legible (4 : 1); the chosen tab is ink with its rule */
+  transition: color var(--v4-t1) var(--v4-ease);
+}
+.v4-versus-tabs [role="tab"] > span[aria-hidden] { font-family: var(--v4-serif); font-stretch: 100%; font-weight: 400; font-size: 0.8em; }
+.v4-versus-tabs [role="tab"]:hover { color: var(--v4-ink-2); }
+.v4-versus-tabs [role="tab"][aria-selected="true"] { color: var(--v4-ink); }
+.v4-versus-tabs [role="tab"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--v4-ink);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--v4-t2) var(--v4-ease);
+}
+/* pressed: the rule shows in the quiet ink before the tab takes it */
+.v4-versus-tabs [role="tab"]:active::after { transform: none; background: var(--v4-ink-q); transition-duration: var(--v4-t1); }
+.v4-versus-tabs [role="tab"][aria-selected="true"]::after { transform: none; background: var(--v4-ink); }
+.v4-versus-tabs [role="tab"]:focus-visible { outline-offset: 2px; box-shadow: none; }
+
+/* under the bar: the clips as one even row of thumbnails, flush with the panels' left edge, and which clip plays,
+   flush with their right edge (on its own line, left, when the row is full) */
+.v4-versus-sub {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 0 32px; margin-top: 14px; margin-bottom: 20px;
+}
+/* the strip reaches 4 px past both edges, so a focus ring is never cut while the pictures stay flush */
+.v4-versus-strip {
+  display: flex; gap: 10px;
+  flex: 0 1 auto; min-width: 0; max-width: calc(100% + 8px);
+  margin: 0 -4px; padding: 4px 4px 13px;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  cursor: grab;
+}
+.v4-versus-strip::-webkit-scrollbar { display: none; }
+.v4-versus-strip.is-dragging { cursor: grabbing; }
+.v4-versus-strip.is-dragging .v4-versus-pick { pointer-events: none; }
+.v4-versus-pick {                     /* not chosen: opaque, colour held back (as in Step inside); chosen: full colour */
+  position: relative; flex: none; width: var(--v4-versus-tw); aspect-ratio: 2 / 1; padding: 0; border: 0;
+  background: var(--v4-paper-2);
+  filter: grayscale(0.45) contrast(0.97);
+  transition: filter var(--v4-t1) var(--v4-ease);
+}
+.v4-versus[data-kind="persp"] .v4-versus-pick { width: calc(var(--v4-versus-tw) * 0.62); aspect-ratio: 16 / 9; }
+.v4-versus-pick img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.v4-versus-pick:hover, .v4-versus-pick:focus-visible { filter: none; }
+.v4-versus-pick:active { filter: brightness(0.9); }   /* pressed */
+.v4-versus-pick[aria-checked="true"] { filter: none; }
+/* the chosen clip: the ink rule of the chosen tab, in small, under the picture */
+.v4-versus-pick::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--v4-ink);
+  transform: scaleX(0); transition: transform var(--v4-t2) var(--v4-ease);
+}
+.v4-versus-pick[aria-checked="true"]::after { transform: none; }
+.v4-versus-pick:focus-visible { outline-offset: 2px; box-shadow: none; }
+
+.v4-versus-slate {
+  flex: 0 1 auto; margin: 0 0 13px;    /* the line's foot level with the thumbnails' foot */
+  white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+}
+.v4-versus-slate .v4-versus-what { text-align: left; }
+.v4-versus-grid {
+  position: relative;
+  display: grid; justify-content: start;
+  grid-template-columns: repeat(var(--v4-versus-cols, 2), var(--v4-versus-cw, minmax(0, 1fr)));
+  gap: 16px;                           /* the names sit on the pictures: rows as close as columns */
+}
+.v4-versus-grid:focus-visible { outline-offset: 10px; }
+.v4-versus-cell { position: relative; margin: 0; min-width: 0; }
+.v4-versus-view {
+  position: relative; overflow: hidden; aspect-ratio: 2 / 1;
+  background: var(--v4-paper-2); box-shadow: var(--v4-shadow);
+}
+.v4-versus-grid--persp .v4-versus-view { aspect-ratio: var(--v4-versus-ar, 16 / 9); }
+.v4-versus-view > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+/* the method's name: the page's one label on a picture (as the Why panels' .v4-why-chip), in the top-left corner, so a
+   play bar held to the window's foot never covers it: 600 12.5 px / 1.2 (the qualifier 400), 6 / 9 px padding, 10 px
+   in from the corner, no shadow. Dark glass = another method (white on it >= 4.6 : 1 over a white sky, the glass at
+   0.62); PwP's on paper with the page's accent: a 3 px bar and the name in it (ink where no accent is defined). */
+.v4-versus-cap {
+  position: absolute; z-index: 1; top: 10px; left: 10px; max-width: calc(100% - 20px);
+  margin: 0; padding: 6px 9px; overflow: hidden;
+  font: 600 12.5px/1.2 var(--v4-sans); white-space: nowrap; text-overflow: ellipsis;
+  background: rgba(12, 12, 14, 0.62); color: rgba(255, 255, 255, 0.86);
+  pointer-events: none;
+}
+.v4-versus-name { color: #fff; font-weight: 600; }
+.v4-versus-name:not(:last-child) { margin-right: 5px; }
+.v4-versus-q, .v4-versus-note { font-weight: 400; }
+.v4-versus-cell.is-ours .v4-versus-cap {
+  background: rgba(251, 250, 248, 0.94); color: var(--v4-ink-2);
+  box-shadow: inset 3px 0 0 var(--v4-accent, var(--v4-ink)); padding-left: 12px;
+}
+.v4-versus-cell.is-ours .v4-versus-name { color: var(--v4-accent, var(--v4-ink)); }
+
+/* the camera-position diagram (camera-crop tab, data-kind "persp", when the data carries one) */
+.v4-versus-cell.is-rig .v4-versus-view { background: var(--v4-raise); box-shadow: inset 0 0 0 1px var(--v4-line); }
+.v4-versus-rig { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v4-versus-rig__orbit { fill: none; stroke: var(--v4-line-2); stroke-width: 1; stroke-dasharray: 2 3; }
+.v4-versus-rig__spoke { stroke: var(--v4-line-2); stroke-width: 1; }
+.v4-versus-rig__cam { fill: rgba(20, 21, 24, 0.1); stroke: var(--v4-ink); stroke-width: 1.2; }
+.v4-versus-rig__center { stroke: var(--v4-ink-3); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.v4-versus-rig__car { fill: var(--v4-ink); }
+.v4-versus-rig__glass { stroke: var(--v4-raise); stroke-width: 1.4; }
+.v4-versus-rig__txt { font: 600 11px var(--v4-sans); fill: var(--v4-ink); }
+
+/* the play bar, across both columns under the panels: the page's shared sticky bar (.v4-stickbar, css/v4.css: solid
+   paper, a 1 px hairline on top, no fade; static on phones), the last child of .v4-versus-run (grid + bar), so it
+   comes in with the grid, holds to the window's foot while the panels are in view and comes to rest in its own place
+   under them. The bar holds the transport alone, so its track has one length (the panels' width) in both states. */
+.v4-versus-run { position: relative; }
+.v4-versus-view { isolation: isolate; }   /* the panels' own layers (loading line) stay under the bar */
+
+/* =============================================================== responsive */
+@media (max-width: 719px) {
+  .v4-inside-top { align-items: flex-start; text-align: left; }
+  .v4-inside-look { flex-basis: 100%; }   /* its own line: the angles coming in never push it onto the next one */
+  .v4-inside-deck { max-width: none; }
+  .v4-inside-ctl .v4-switch > button { padding: 0 6px; }
+  .v4-inside-pick { width: 176px; }
+  .v4-inside-strip { gap: 10px; padding-top: 22px; padding-bottom: 26px; }
+  .v4-inside-hint { bottom: 10px; font-size: 12px; }
+  .v4-versus { --v4-versus-tw: 96px; }
+  .v4-versus-bar { border-bottom: 0; }
+  .v4-versus-tabs { width: 100%; gap: 0 22px; border-bottom: 1px solid var(--v4-line); }
+  .v4-versus-top, .v4-versus { --v4-versus-tab-fs: 19px; }   /* the Numbers tabs' phone size */
+  .v4-versus-tabs [role="tab"] { padding-bottom: 11px; }
+  .v4-versus-sub { margin-top: 12px; margin-bottom: 16px; }
+  .v4-versus-strip { gap: 8px; }
+  .v4-versus-slate { margin: 1px 0 0; }
+  .v4-versus-grid { gap: 12px 10px; }
+  .v4-versus-cap { top: 6px; left: 6px; max-width: calc(100% - 12px); font-size: 12px; }   /* as .v4-why-chip */
+}
+
+/* =============================================================== controls: the page's one height */
+/* every single-line control in these two scenes is --v4-ctl-h high (v4.css: 40 px, 44 px on coarse pointers): the
+   switches' buttons with their 1 px border, the round play buttons; on touch the sliders get the same reach (the
+   track stays a 2 px line) and the big tabs grow to 44 px (more padding over their words, which stay on the rule;
+   the box keeps the heading gap, see --v4-versus-tab-pt) */
+.v4-inside-ctl .v4-switch > button { min-height: calc(var(--v4-ctl-h, 40px) - 2px); }
+.v4-inside-transport .v4-play, .v4-versus-transport .v4-play { width: var(--v4-ctl-h, 40px); height: var(--v4-ctl-h, 40px); }
+@media (pointer: coarse) {
+  .v4-inside-transport .v4-scrub, .v4-versus-transport .v4-scrub { height: var(--v4-ctl-h, 44px); }
+  .v4-versus-top, .v4-versus { --v4-versus-tab-pt: max(6px, calc(31px - var(--v4-versus-tab-fs))); }   /* 44 - 13 - size */
+}
+@media (pointer: coarse) and (max-width: 719px) {
+  .v4-versus-top, .v4-versus { --v4-versus-tab-pt: max(6px, calc(33px - var(--v4-versus-tab-fs))); }   /* 44 - 11 - size */
+}

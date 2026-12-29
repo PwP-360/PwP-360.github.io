@@ -1,0 +1,498 @@
+/* scene-proof.css - the closing scenes of the PwP page:
+ *   numbers  "Ahead of the baselines, even from one view."  the paper's Tables 1-3 as ranked bars + the printed tables
+ *   why      "Why learn the sphere first?"                   the four ablation models, one video, one clock
+ *   cite     "Cite PwP."                                     BibTeX with a copy button
+ * Shared primitives (tokens, .v4-table, .v4-switch, .v4-slate, .v4-stickbar ...) come from v4.css; this file only adds
+ * the scenes' own v4-numbers-* / v4-why-* / v4-cite-* classes.
+ */
+
+/* =============================================================== numbers: headline left, the one sentence right */
+.v4-numbers {
+  /* the figure's palette: the page accent for PwP, one sage green for every other row, warm greys for the scaffolding */
+  --nm-ours: var(--v4-accent);              /* PwP (the rows the paper shades as ours): marks, values, names */
+  --nm-bar: var(--v4-accent);               /* the lead: a solid stroke from the best other row to PwP's mark */
+  --nm-ours-tint: var(--v4-accent-tint);    /* table view: the PwP rows */
+  --nm-ours-lit: #c6d4de;                   /* table view: a lit PwP row (one step darker than the tint) */
+  --nm-other: #7f9c6e;                      /* sage: the best other row of a cell (marks), every other row when named */
+  --nm-other-ink: #4d6b41;                  /* sage text: names, the winner's value where another row is best, 5.3 : 1 */
+  --nm-other-q: #5f6d58;                    /* grey-green: the best other row's value under a track, 4.9 : 1 on paper */
+  --nm-other-2: #b7c3aa;                    /* pale sage: other rows that are not the best of a cell (marks only) */
+  --nm-behind: rgba(127, 156, 110, 0.5);    /* the stretch between PwP and the row that beats it (Table 2): a pale line */
+  --nm-track: #d8d3c8;                      /* tracks */
+  --nm-under: rgba(20, 21, 24, 0.35);       /* the paper's underline (second best): a quiet rule, not a link */
+  --nm-wash: rgba(20, 21, 24, 0.04);        /* a setting or metric head under the pointer or keyboard focus */
+  --nm-lit: rgba(20, 21, 24, 0.06);         /* table view: a lit row of another method */
+  --nm-pad: 7%;                             /* the axis ends sit this far in from a plot's edges (= PAD in the js) */
+  /* the two directions of a metric (numbers_r5): one colour each, the same in every panel and in the printed tables'
+     arrows; neither the accent (PwP) nor a sage (the other methods); the page has no dark mode */
+  --nm-up: #9a4416;                         /* higher is better: rust, 5.8 : 1 on paper */
+  --nm-down: #77407f;                       /* lower is better: plum, 6.6 : 1 on paper */
+}
+/* heading and sentence: the page rule (as #camctl): the sentence in columns 9-12, on the heading's last baseline.
+   Heading -> first content (the tabs' box): the page's one heading gap (--v4-head-gap, v4.css; the same clamp until it
+   is there), nothing to subtract: the tab row is as tall as the tabs (the Chart / Table switch sits inside it) */
+.v4-numbers-intro { align-items: start; row-gap: var(--v4-s4); margin-bottom: var(--v4-head-gap, clamp(24px, 4vh, 44px)); }
+.v4-numbers-head { grid-column: 1 / span 8; grid-row: 1; max-width: 11em; align-self: start; align-self: last baseline; }
+.v4-numbers-say {
+  grid-column: 9 / -1; grid-row: 1; align-self: end; align-self: last baseline;
+  display: grid; align-items: end;           /* the three sentences share one place: no jump when the table changes */
+}
+.v4-numbers-say__t { grid-area: 1 / 1; visibility: hidden; }
+.v4-numbers-say[data-t="t1"] > [data-t="t1"], .v4-numbers-say[data-t="t2"] > [data-t="t2"],
+.v4-numbers-say[data-t="t3"] > [data-t="t3"] { visibility: visible; }
+
+/* the bar: tables as tabs, chart / table */
+.v4-numbers-top {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--v4-s3) var(--v4-s6);
+  border-bottom: 1px solid var(--v4-line);
+}
+.v4-numbers-views { position: relative; display: flex; gap: clamp(20px, 3vw, 44px); }
+.v4-numbers-views[hidden], .v4-numbers-mode[hidden], .v4-numbers-keyrow[hidden], .v4-numbers-pills[hidden],
+.v4-numbers-chart[hidden], .v4-numbers-paper[hidden], .v4-numbers-ptab[hidden], .v4-numbers-reset[hidden] { display: none; }
+.v4-numbers-views > button {
+  display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 6px 0 12px; border: 0; background: none;
+  font-family: var(--v4-display); font-stretch: 75%; font-weight: 650; font-size: clamp(21px, 2vw, 30px);
+  line-height: 1; letter-spacing: -0.01em; color: var(--v4-ink-q); white-space: nowrap;
+  transition: color var(--v4-t1) var(--v4-ease);
+}
+.v4-numbers-views > button:hover { color: var(--v4-ink-2); }
+.v4-numbers-views > button:active, .v4-numbers-views > button[aria-selected="true"] { color: var(--v4-ink); }
+.v4-numbers-views__no { font: 400 12.5px/1 var(--v4-sans); letter-spacing: 0.01em; color: var(--v4-ink-3); }
+.v4-numbers-views__ink {
+  position: absolute; bottom: -1px; left: 0; height: 2px; width: 0; background: var(--v4-ink);
+  transition: transform var(--v4-t2) var(--v4-ease), width var(--v4-t2) var(--v4-ease);
+}
+/* the page's control height (--v4-ctl-h, v4.css) with the switch's 1 px border; 6 px over the rule, so the row is no
+   taller than the tabs and its label sits on the tabs' middle */
+.v4-numbers-mode { margin-bottom: 6px; }
+.v4-numbers-mode > button { min-height: calc(var(--v4-ctl-h, 40px) - 2px); padding: 0 14px; }
+.v4-numbers-mode svg { width: 15px; height: 15px; fill: currentColor; }
+/* a switch of table or of Chart / Table: the figure's height glides from the old to the new (.is-resizing, the script
+   sets the heights) and the page below follows; with reduced motion at once. A switch of setting changes only the
+   panels' row count, which the script glides with the bars */
+.v4-numbers-fig.is-live { min-height: var(--nm-min-fig, 0px); align-content: start; }
+.v4-numbers-fig.is-resizing { min-height: 0; overflow: clip; transition: height var(--v4-t2) var(--v4-ease); }
+
+/* the key: one toolbar; a name lights that method in every cell, pressed it stays lit */
+.v4-numbers-keyrow { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 12px; }
+/* a switch to a table whose key takes more or fewer lines: the row glides with the figure (the script sets the heights),
+   the new key held at its top */
+.v4-numbers-keyrow.is-resizing { overflow: clip; align-items: flex-start; transition: height var(--v4-t2) var(--v4-ease); }
+.v4-numbers-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; }
+.v4-numbers-kgrp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
+/* small type in this file comes in three sizes only: 12.5 px (notes, the key's names, other rows' values, labels on
+   pictures), 13.5 px (control text, PwP's values), 11.5 px / 600 / 0.08em for the upper-case small titles; sans
+   weights 400 / 600, 700 only for the paper's bold (the condensed display titles keep the page's 650) */
+.v4-numbers-kgl {
+  margin-right: 5px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v4-ink-3);
+}
+.v4-numbers-kb {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 7px 0 6px;
+  border: 1px solid transparent; background: none; color: var(--v4-ink-2); font-size: 12.5px; font-weight: 400;
+  transition: border-color var(--v4-t1) var(--v4-ease), background var(--v4-t1) var(--v4-ease), color var(--v4-t1) var(--v4-ease);
+}
+.v4-numbers-kb.is-ours { color: var(--nm-ours); font-weight: 600; }
+.v4-numbers-kb:hover, .v4-numbers-kb.is-lit { background: var(--v4-press); }
+.v4-numbers-kb:active { background: var(--v4-press-2); }
+.v4-numbers-kb[aria-pressed="true"] { border-color: currentColor; background: var(--v4-raise); }
+.v4-numbers-kb:focus-visible { outline-offset: -2px; box-shadow: none; }
+.v4-numbers-knote { font-size: 12.5px; color: var(--v4-ink-3); font-weight: 400; }
+.v4-numbers-mini { display: none; }      /* phones: a one-line key */
+.v4-numbers-pills { display: none; }     /* phones: one metric at a time */
+
+/* glyphs: the same shapes as the marks (key, row names, labels, the printed tables) */
+.v4-numbers-g { display: inline-block; flex: none; width: 8.5px; height: 8.5px; background: var(--nm-other); }
+.v4-numbers-g--circle { border-radius: 50%; }
+.v4-numbers-g--square { width: 8px; height: 8px; }
+.v4-numbers-g--tri { width: 10px; height: 9px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.v4-numbers-g--dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nm-ours); }
+.v4-numbers-g--ring { width: 10px; height: 10px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 2px var(--nm-ours); }
+
+
+/* =============================================================== the ranked bars (Tables 1-3), built by the script */
+/* one setting at a time: the overview (every setting, its count, the switch), one sentence, the note or the lit
+   method's row, then one panel per metric with its methods ranked best first. Sizes: 11.5 px upper case for the small
+   titles, 12.5 px for names, notes and other methods' values, 13.5 px for controls and PwP's values; 400 / 600, 700
+   only for the paper's bold; hairlines, square corners, no shadows */
+.v4-numbers-fig.nb-on .v4-numbers-keyrow { display: none; }
+.v4-numbers-chart { margin-top: 0; }
+.nb {
+  --rh: 22px;                 /* one ranked row: the pitch a row travels by when it changes rank (read by the script) */
+  --bh: 12px;                 /* a bar */
+  --rkw: 22px;                /* the rank */
+  --nw: 142px;                /* the method names */
+  --vw: 62px;                 /* the printed values, right-aligned in one column */
+  padding-top: 10px;
+}
+.nb[data-t="t3"] { --nw: 84px; }
+
+/* the overview: a group per kind of input (its claim beside the name only where it holds on every metric of every
+   setting of the group), a tile per setting with the setting's name only; the tile is the switch (V4.radios: arrow
+   keys, Escape returns to the first) */
+.nb-over { display: flex; align-items: stretch; gap: 12px clamp(20px, 2.2vw, 32px); }
+.nb-over[hidden] { display: none; }
+.nb-og { flex: var(--k, 1) 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+.nb-ogl { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.nb-ogn { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v4-ink-2); white-space: nowrap; }
+/* the group's claim (where it holds on every metric of every setting of the group): the accent, 600, after a check mark */
+.nb-ogq { font-size: 12.5px; font-weight: 600; color: var(--nm-ours); }
+.nb-tick {
+  display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter;
+}
+.nb-osw { display: flex; border: 1px solid var(--v4-line-2); }
+.nb-ob {
+  flex: 1 1 0; min-width: 0; min-height: calc(var(--v4-ctl-h, 40px) - 2px);
+  display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  border: 0; border-right: 1px solid var(--v4-line); background: transparent; color: var(--v4-ink-2);
+  font: 600 13.5px/1.15 var(--v4-sans); text-align: left; white-space: nowrap; cursor: pointer;
+  transition: background var(--v4-t1) var(--v4-ease), color var(--v4-t1) var(--v4-ease);
+}
+.nb-ob:last-child { border-right: 0; }
+.nb-ob:hover { background: var(--v4-press); color: var(--v4-ink); }
+.nb-ob:active { background: var(--v4-press-2); }
+.nb-ob[aria-checked="true"] { background: var(--v4-ink); color: var(--v4-paper); }
+.nb-ob:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; box-shadow: none; }
+.nb-on { min-width: 0; }
+.nb-os { font-weight: 400; }
+
+/* the sentence (the setting's claim: in words where it holds on every metric, a count only where it does not) and the key */
+.nb-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; justify-content: space-between;
+  gap: 6px 28px; margin-top: 10px;
+}
+.nb[data-t="t3"] .nb-head { margin-top: 2px; }
+.nb-score {
+  margin: 0; font-family: var(--v4-display); font-stretch: 75%; font-weight: 650; font-size: clamp(21px, 1.75vw, 27px);
+  line-height: 1.12; letter-spacing: -0.005em; color: var(--v4-ink);
+}
+.nb-cnt { font-weight: 650; border-bottom: 2px solid currentColor; }
+.nb-sw-ours { color: var(--nm-ours); }
+.nb-sw-oth { color: var(--nm-other-ink); }
+.nb-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0; font-size: 12.5px; color: var(--v4-ink-3); }
+.nb-ki { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.nb-ks { display: inline-block; flex: none; width: 18px; height: 10px; background: var(--nm-other-2); }
+.nb-ks.is-ref { background: var(--nm-other); }
+.nb-ks.is-ours { background: var(--nm-ours); }
+.nb-ks.is-ours.is-sv { background: var(--nm-ours-tint); border: 1.5px solid var(--nm-ours); }
+
+/* the setting's note, or the lit method's row of the paper table: one place, the height of the tallest (the script) */
+.nb-line { display: grid; align-items: center; margin-top: 4px; }
+.nb-note, .nb-read { grid-area: 1 / 1; min-width: 0; }
+.nb-note { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--v4-ink-3); }
+.nb-note b { font-weight: 600; color: var(--v4-ink); }
+.nb-note em { font-family: var(--v4-serif); font-size: 14.5px; }
+.nb-line.is-read .nb-note, .nb-line:not(.is-read) .nb-read { visibility: hidden; }
+.nb-read { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 12.5px; line-height: 1.4; color: var(--v4-ink-3); }
+.nb-rn { font-size: 13.5px; font-weight: 600; color: var(--nm-other-ink); }
+.nb-rn.is-ours { color: var(--nm-ours); }
+.nb-rnote { font-size: 12.5px; font-weight: 400; color: var(--v4-ink-3); }
+.nb-rs { color: var(--v4-ink-2); }
+.nb-rvs { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.nb-rc { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.nb-rck sub { font-size: 11.5px; line-height: 0; }
+.nb-rcv { font-size: 13.5px; color: var(--v4-ink); font-variant-numeric: lining-nums tabular-nums; }
+.nb-rcv.is-bold { font-weight: 700; }
+.nb-rcv.is-under, .nb-v.is-under {
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nm-under); text-underline-offset: 3px;
+}
+.nb-rx { margin-left: auto; color: var(--v4-ink-3); }
+
+/* the panels: one per metric */
+.nb-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px clamp(28px, 3vw, 52px);
+  margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--v4-line-2);
+}
+.nb-grid--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nb-p { min-width: 0; }
+.nb-ph {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  padding-bottom: 6px; margin-bottom: 5px; border-bottom: 1px solid var(--v4-line);
+}
+.nb-pn {
+  margin: 0; font-family: var(--v4-display); font-stretch: 75%; font-weight: 650; font-size: 22px; line-height: 1;
+  letter-spacing: -0.005em; color: var(--v4-ink); white-space: nowrap;
+}
+.nb-pn sub { font-family: var(--v4-sans); font-stretch: 100%; font-weight: 600; font-size: 12px; line-height: 0; letter-spacing: 0; }
+/* the unit after a metric name ("(°)", "(%)") and the subscripts are set in the text face: the condensed display
+   face has no degree sign or delta, and a borrowed glyph next to its narrow brackets reads as squeezed */
+.nb-pn .nb-u { font-family: var(--v4-sans); font-stretch: 100%; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--v4-ink-2); }
+/* the direction: bold (the one 700 small title) in its direction's colour, arrow included */
+.nb-pd { margin-left: auto; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--v4-ink-3); white-space: nowrap; }
+.nb-pd.is-up { color: var(--nm-up); }
+.nb-pd.is-down { color: var(--nm-down); }
+.nb-pda { font-family: var(--v4-sans); }
+
+/* the rows: placed by the script (transform), a travelling row's words drawn only near its places (--to) */
+.nb-rows { position: relative; height: calc(5 * var(--rh)); }
+.nb-rows::before {           /* zero: every bar starts here */
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--rkw) + var(--nw)); width: 1px; background: var(--v4-ink-4);
+}
+.nb-r {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--rh);
+  display: grid; grid-template-columns: var(--rkw) var(--nw) minmax(0, 1fr) var(--vw); align-items: center;
+  margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
+  font: 400 12.5px/1 var(--v4-sans); color: var(--v4-ink-2);
+  opacity: var(--ro, 1);
+  transition: background var(--v4-t1) var(--v4-ease), opacity var(--v4-t1) var(--v4-ease);
+}
+.nb-r.is-leaving { pointer-events: none; transition: none; }
+.v4-numbers-chart.is-moving .nb-r { transition: background var(--v4-t1) var(--v4-ease); }
+.nb-rk, .nb-nm, .nb-v { opacity: var(--to, 1); }
+.nb-fl { opacity: var(--bo, 1); }
+.nb-r:hover, .nb-r.is-lit { background: var(--nm-wash); }
+.nb-r.is-pin { background: var(--nm-lit); }
+.nb-has-lit .nb-r:not(.is-lit) { opacity: calc(var(--ro, 1) * 0.28); }
+.nb-r:focus-visible { outline: 2px solid var(--v4-ink); outline-offset: -2px; box-shadow: none; }
+.nb-rk { padding-left: 2px; font-size: 12.5px; color: var(--v4-ink-q); font-variant-numeric: lining-nums tabular-nums; }
+.nb-r.is-top .nb-rk { font-weight: 700; color: var(--v4-ink); }
+.nb-nm { min-width: 0; padding-right: 10px; white-space: nowrap; }
+.nb-r.is-ref .nb-nm { color: var(--nm-other-ink); font-weight: 600; }
+.nb-r.is-ours .nb-nm { color: var(--nm-ours); font-weight: 600; }
+.nb-nmn { font-weight: 400; color: var(--v4-ink-3); }
+.nb-tr { display: flex; align-items: center; height: 100%; min-width: 0; }
+.nb-fl { display: block; flex: none; height: var(--bh); width: 0; background: var(--nm-other-2); }
+.nb-r.is-ref .nb-fl { background: var(--nm-other); }
+.nb-r.is-ours .nb-fl { background: var(--nm-ours); }
+.nb-r.is-sv .nb-fl { background: var(--nm-ours-tint); border: 1.5px solid var(--nm-ours); }
+.nb-v {
+  justify-self: end; padding-left: 8px; white-space: nowrap; color: var(--v4-ink-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.nb-r.is-ref .nb-v { color: var(--nm-other-ink); }
+.nb-r.is-ours .nb-v { color: var(--nm-ours); font-size: 13.5px; font-weight: 600; }
+.nb-r .nb-v.is-bold { font-weight: 700; }
+
+/* under a panel: zero (where every bar starts) and the exact gap between the claim row and the best other row */
+.nb-pf {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px;
+  margin-top: 3px; font-size: 12.5px; line-height: 1.3; color: var(--v4-ink-3);
+}
+/* zero under the zero line; the gap at the right, on its own line (the panel's whole width) when both do not fit */
+.nb-z { margin-left: calc(var(--rkw) + var(--nw) - 3px); color: var(--v4-ink-q); font-variant-numeric: tabular-nums; }
+.nb-gap { margin-left: auto; text-align: right; white-space: nowrap; }
+.nb-gap .nb-ks { width: 12px; height: 9px; margin-right: 6px; vertical-align: -0.5px; }
+.nb-gd { font-weight: 600; color: var(--nm-ours); font-variant-numeric: lining-nums tabular-nums; }
+.nb-gap.is-behind .nb-gd { color: var(--nm-other-ink); }
+.nb-gn { color: var(--v4-ink-2); }
+html.v4-reduced .nb-r { transition: none; }
+
+/* =============================================================== the printed tables (Chart / Table) */
+.v4-numbers-paper { margin-top: 14px; }
+html.v4-js .v4-numbers-fig.is-live .v4-numbers-paper:not([hidden]) .v4-numbers-ptab:not([hidden]) {
+  animation: v4-numbers-in var(--v4-t2) var(--v4-ease);
+}
+.v4-numbers-ptab + .v4-numbers-ptab { margin-top: 40px; }
+.v4-numbers-fig.is-live .v4-numbers-ptab + .v4-numbers-ptab { margin-top: 0; }
+.v4-numbers-legend {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--v4-line); margin-bottom: var(--v4-s2);
+}
+.v4-numbers-fig.is-live .v4-numbers-legend { display: none; }
+.v4-numbers-legend__t { color: var(--v4-ink); font-weight: 600; font-size: 13.5px; }
+.v4-numbers-legend b { color: var(--v4-ink); }
+.v4-numbers-legend u { text-decoration-thickness: 1px; text-decoration-color: var(--nm-under); text-underline-offset: 3px; }
+.v4-numbers-tw { position: relative; }
+/* a table wider than the phone: a quiet cue and a fade at the right edge while there is more to scroll */
+.v4-numbers-more { display: none; font-size: 12.5px; line-height: 1; color: var(--v4-ink-3); text-align: right; margin: 0 0 6px; }
+.v4-numbers-tw.can-scroll .v4-numbers-more { display: block; }
+.v4-numbers-tw.can-scroll:not(.has-more) .v4-numbers-more { visibility: hidden; }
+.v4-numbers-tw.has-more::after {
+  content: ""; position: absolute; right: 0; top: 18px; bottom: 0; width: 28px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(243, 241, 236, 0), var(--v4-paper));
+}
+.v4-numbers-t { font-size: 15px; }
+.v4-numbers-t thead th { font-size: 13.5px; padding-top: 14px; }
+.v4-numbers-t thead th sub, .v4-numbers-t th sub { font-size: max(12.5px, 0.72em); line-height: 0; }
+.v4-numbers-t th, .v4-numbers-t td { padding: 10px 14px; transition: background var(--v4-t1) var(--v4-ease); }
+.v4-numbers-t th[scope="row"] { font-weight: 400; color: var(--v4-ink); }
+.v4-numbers-dir.is-up { color: var(--nm-up); font-weight: 700; }      /* the arrows: the chart's two direction colours */
+.v4-numbers-dir.is-down { color: var(--nm-down); font-weight: 700; }
+.v4-numbers-t th[scope="row"] .v4-numbers-g, .v4-numbers-t thead .v4-numbers-g { margin-right: 10px; vertical-align: 1px; }
+.v4-numbers-t th[tabindex] { cursor: default; }
+.v4-numbers-t th[tabindex]:focus-visible { outline-offset: -3px; box-shadow: none; }
+.v4-numbers-t tr.is-group th { letter-spacing: 0.06em; padding-top: 24px; }
+.v4-table.v4-numbers-t tr.is-group th { white-space: normal; text-align: left; }   /* group notes wrap, no column pushed out */
+.v4-numbers-gt { display: inline; text-transform: none; letter-spacing: 0.01em; font-size: 12.5px; color: var(--v4-ink); font-weight: 600; }
+.v4-numbers-gh { text-transform: none; letter-spacing: 0; font-weight: 400; font-family: var(--v4-serif); font-style: italic; font-size: 14.5px; color: var(--v4-ink-3); }
+.v4-numbers-note { font-size: 12.5px; color: var(--v4-ink-3); font-weight: 400; margin-left: 4px; }
+/* our rows: the accent, the page's accent tint and a left bar in the accent; bold and underline exactly as the paper */
+.v4-table.v4-numbers-t tr.is-ours > * { background: var(--nm-ours-tint); color: var(--nm-ours); }
+.v4-table.v4-numbers-t tr.is-ours th[scope="row"] { box-shadow: inset 3px 0 0 var(--nm-ours); color: var(--nm-ours); font-weight: 600; }
+.v4-table.v4-numbers-t .is-best { font-weight: 700; color: inherit; }
+.v4-table.v4-numbers-t tr:not(.is-ours) td.is-best:not(.is-ours) { color: var(--v4-ink); }
+.v4-table.v4-numbers-t .is-second {
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nm-under); text-underline-offset: 3px;
+}
+.v4-table.v4-numbers-t tr.is-lit > * { background: var(--nm-lit); }
+.v4-table.v4-numbers-t tr.is-ours.is-lit > * { background: var(--nm-ours-lit); }
+.v4-table.v4-numbers-t tr.is-lit > th[scope="row"] { font-weight: 600; }
+.v4-numbers-t--cam { width: min(100%, 52rem); }
+.v4-numbers-t--cam td, .v4-numbers-t--cam thead th:not(:first-child) { width: 22%; }
+.v4-numbers-t--cam tr[data-m] th[scope="row"] { font-weight: 600; }
+.v4-table.v4-numbers-t--cam td.is-ours, .v4-table.v4-numbers-t--cam thead th.is-ours { background: var(--nm-ours-tint); color: var(--nm-ours); }
+.v4-table.v4-numbers-t--cam thead th.is-ours { box-shadow: inset 0 3px 0 var(--nm-ours); }
+.v4-table.v4-numbers-t--cam .is-lit { background: var(--nm-lit); }
+.v4-table.v4-numbers-t--cam .is-ours.is-lit { background: var(--nm-ours-lit); }
+
+/* =============================================================== why */
+/* heading and sentence: the page rule (as #camctl): the sentence in columns 9-12, on the heading's last baseline;
+   heading -> first content (the panels): the page's one heading gap, nothing to subtract */
+.v4-why-top { align-items: start; row-gap: var(--v4-s4); margin-bottom: var(--v4-head-gap, clamp(24px, 4vh, 44px)); }
+.v4-why-head { grid-column: 1 / span 8; grid-row: 1; align-self: start; align-self: last baseline; }
+.v4-why-say { grid-column: 9 / -1; grid-row: 1; align-self: end; align-self: last baseline; }
+.v4-why-fig { position: relative; }
+.v4-why-matrix {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px;
+}
+.v4-why-panes {
+  grid-column: 1 / 3; grid-row: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px;
+}
+.v4-why-pane { position: relative; min-width: 0; }
+.v4-why-pane .v4-gate { --v4-ar: 2 / 1; background: var(--v4-void); }
+.v4-why-pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v4-why-src { position: absolute; left: 0; top: 0; width: 2px; height: 1px; opacity: 0; pointer-events: none; }
+/* the page's one label on a picture: 600 12.5 px / 1.2 (the qualifier 400), 6 / 9 px padding, 10 px in from the
+   corner, no shadow; dark = another model, light = ours with a 3 px bar in the accent */
+.v4-why-chip {
+  position: absolute; z-index: 5; top: 10px; left: 10px;
+  padding: 6px 9px; font: 600 12.5px/1.2 var(--v4-sans); white-space: nowrap;
+  background: rgba(12, 12, 14, 0.62); color: rgba(255, 255, 255, 0.86);
+}
+.v4-why-chip b { color: #fff; font-weight: 600; margin-right: 5px; }
+.v4-why-q { font-weight: 400; }
+.v4-why-pane--ours .v4-why-chip { background: rgba(251, 250, 248, 0.94); color: var(--v4-ink-2); box-shadow: inset 3px 0 0 var(--v4-accent); padding-left: 12px; }
+.v4-why-pane--ours .v4-why-chip b { color: var(--v4-accent); }
+/* the play bar: the page's shared sticky bar (.v4-stickbar, v4.css), the last child of the block that holds the panels */
+.v4-why-transport { min-width: 0; }
+.v4-why-fig > .v4-slate { border-top: 1px solid var(--v4-line); padding-top: 10px; margin-top: 0; }
+
+/* =============================================================== cite (the end card) */
+.v4-cite { display: grid; justify-items: stretch; text-align: left; padding-bottom: var(--v4-s6); }
+.v4-cite-head { font-size: clamp(30px, 3vw, 44px); }
+.v4-cite-plate { position: relative; width: 100%; margin-top: clamp(18px, 3vh, 28px); text-align: left; }
+.v4-cite-plate > .v4-cite-copy { position: absolute; top: 14px; right: 14px; min-height: 34px; padding: 0 14px; border-color: var(--v4-line-2); border-radius: 8px; background: var(--v4-paper); z-index: 1; }
+.v4-cite-plate > .v4-cite-copy:hover { background: var(--v4-ink); color: var(--v4-paper); }
+.v4-cite-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--v4-s4); margin-bottom: 10px; }
+.v4-cite-kind { font-weight: 650; color: var(--v4-ink); font-size: 14px; }
+.v4-cite-kind span { font-weight: 400; color: var(--v4-ink-3); font-size: var(--v4-fs-xs); margin-left: 8px; }
+.v4-cite-copy.is-done { background: var(--v4-paper); color: var(--v4-ink); }
+.v4-cite-bib { white-space: pre-wrap; overflow-x: visible; margin: 0; padding: var(--v4-s5) calc(var(--v4-s5) + 84px) var(--v4-s5) var(--v4-s5); border: 1px solid var(--v4-line); border-radius: 14px; background: var(--v4-paper-2); font: 15px/1.75 var(--v4-mono); color: var(--v4-ink); }
+.v4-cite-l { display: block; overflow-wrap: anywhere; }
+html.v4-js .v4-cite-plate.v4-rise .v4-cite-l {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity var(--v4-t3) var(--v4-ease), transform var(--v4-t3) var(--v4-ease);
+  transition-delay: calc(4 * var(--v4-stagger) + var(--i, 0) * 2 * var(--v4-stagger));
+}
+html.v4-js .v4-cite-plate.is-shown .v4-cite-l, html.v4-reduced .v4-cite-l { opacity: 1; transform: none; }
+.v4-cite-note { margin-top: 12px; }
+.v4-cite-status { color: var(--v4-ink); font-weight: 600; }
+
+
+/* =============================================================== responsive */
+/* five tiles in one row need about 1280 px; below that each group of settings takes its own row */
+@media (max-width: 1279px) {
+  .nb-over { flex-wrap: wrap; }
+  .nb-og { flex: 1 1 100%; }
+  .nb-og .nb-ogl { flex-wrap: nowrap; }
+}
+@media (max-width: 1099px) {
+  .v4-numbers-head { grid-column: 1 / -1; }
+  .v4-numbers-say { grid-column: 1 / span 9; grid-row: 2; align-items: start; }   /* under the headline: top-aligned */
+  .v4-why-head { grid-column: 1 / -1; }
+  .v4-why-say { grid-column: 1 / span 9; grid-row: 2; }
+  /* the middle layout: two panels side by side */
+  .nb-grid, .nb-grid--8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .v4-numbers-say, .v4-why-say { grid-column: 1 / -1; }
+  .v4-numbers-fig.is-live { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+  .v4-numbers-fig.is-live > * { grid-column: 1 / -1; min-width: 0; }
+  .v4-numbers-fig.is-live .v4-numbers-top { display: contents; }
+  .v4-numbers-views { grid-row: 1; grid-column: 1 / -1; width: 100%; border-bottom: 1px solid var(--v4-line); gap: 18px; }
+  .v4-numbers-views > button { font-size: 19px; flex-direction: column; align-items: flex-start; gap: 5px; white-space: normal; text-align: left; }
+  .v4-numbers-fig.is-live .v4-numbers-mode { grid-row: 2; grid-column: 2; align-self: center; margin: 10px 0 0; }
+  .v4-numbers-mode > button { min-height: calc(var(--v4-ctl-h, 40px) - 2px); padding: 0 10px; font-size: 13.5px; gap: 6px; }
+  .v4-numbers-fig.is-live .v4-numbers-pills { grid-row: 3; }
+  .v4-numbers-fig.is-live .v4-numbers-stage { grid-row: 4; }
+  .v4-numbers-fig.is-live > .v4-slate { grid-row: 5; }
+  .v4-numbers-hint { display: none; }
+  /* the table view keeps its one-metric switch (as before the ranked bars) */
+  .v4-numbers-pills:not([hidden]) {
+    display: flex; justify-content: space-between; gap: 2px; margin-top: 6px; border-bottom: 1px solid var(--v4-line);
+  }
+  .v4-numbers-pills > button {
+    position: relative; flex: 1 1 auto; min-height: 42px; padding: 0 2px; border: 0; background: none;
+    font-size: 13.5px; font-weight: 600; color: var(--v4-ink-q); white-space: nowrap;
+  }
+  .v4-numbers-pills > button[aria-checked="true"] { color: var(--v4-ink); }
+  .v4-numbers-pills > button[aria-checked="true"]::after {
+    content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 2px; background: var(--v4-ink);
+  }
+
+  /* the ranked bars on a phone: the mode switch shares the row under the tabs with nothing; two panels side by
+     side, each row a name and its value over its bar */
+  .nb { --rh: 38px; --bh: 8px; --rkw: 15px; padding-top: 6px; }
+  .nb-over { flex-direction: column; gap: 12px; }
+  .nb-og { flex: none; gap: 6px; }
+  .nb-ogl { flex-direction: column; row-gap: 3px; }
+  .nb-osw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--v4-line); }
+  .nb-ob { border-right: 0; background: var(--v4-paper); padding: 0 8px; gap: 7px; font-size: 12.5px; }
+  .nb-ob:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nb-head { margin-top: 14px; gap: 6px 18px; }
+  .nb-score { font-size: 21px; }
+  .nb-key { gap: 2px 14px; }
+  .nb-line { margin-top: 8px; }
+  .nb-grid, .nb-grid--8 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; margin-top: 10px; padding-top: 12px; }
+  .nb-ph { flex-direction: column; align-items: flex-start; gap: 3px; padding-bottom: 6px; margin-bottom: 2px; }
+  .nb-pn { font-size: 19px; }
+  .nb-pd { margin-left: 0; }
+  .nb-rows::before { left: var(--rkw); }
+  .nb-r {
+    grid-template-columns: var(--rkw) minmax(0, 1fr) auto; grid-template-rows: auto 14px;
+    align-content: center; row-gap: 4px;
+  }
+  .nb-rk { grid-column: 1; grid-row: 1; padding-left: 0; }
+  .nb-nm { grid-column: 2 / -1; grid-row: 1; padding-right: 0; }
+  .nb-tr { grid-column: 2; grid-row: 2; height: 14px; }
+  .nb-v { grid-column: 3; grid-row: 2; padding-left: 6px; }
+  .nb-r.is-ours .nb-v { font-size: 12.5px; }
+  .nb-pf { padding-left: var(--rkw); margin-top: 2px; }
+  .nb-z { margin-left: 0; }
+  .nb-z { display: none; }                       /* the zero line is drawn; the panel is too narrow for both */
+  .nb-gap { white-space: normal; margin-left: 0; text-align: left; }
+
+  .v4-numbers-t { width: 100%; }
+  .v4-numbers-t th, .v4-numbers-t td { padding: 9px 9px; font-size: 13.5px; }
+  /* the printed tables: Method and the metric chosen above, nothing to scroll sideways */
+  .v4-numbers-fig.is-live .v4-numbers-t:not(.v4-numbers-t--cam) th[data-m], .v4-numbers-fig.is-live .v4-numbers-t:not(.v4-numbers-t--cam) td[data-m] { display: none; }
+  .v4-numbers-fig.is-live .v4-numbers-t[data-focus="psnr"] :is(th, td)[data-m="psnr"], .v4-numbers-fig.is-live .v4-numbers-t[data-focus="ssim"] :is(th, td)[data-m="ssim"],
+  .v4-numbers-fig.is-live .v4-numbers-t[data-focus="lpips"] :is(th, td)[data-m="lpips"], .v4-numbers-fig.is-live .v4-numbers-t[data-focus="fvd"] :is(th, td)[data-m="fvd"],
+  .v4-numbers-fig.is-live .v4-numbers-t[data-focus="fid"] :is(th, td)[data-m="fid"], .v4-numbers-fig.is-live .v4-numbers-t[data-focus="qalign"] :is(th, td)[data-m="qalign"] {
+    display: table-cell; text-align: right;
+  }
+  /* Table 3 printed: three methods side by side fit a phone (glyph over the name, narrower padding) */
+  .v4-numbers-t--cam th, .v4-numbers-t--cam td { padding: 9px 6px; }
+  .v4-table.v4-numbers-t--cam thead th:not(:first-child) { white-space: normal; font-size: 12.5px; line-height: 1.25; vertical-align: bottom; }
+  .v4-numbers-t--cam thead .v4-numbers-g { display: block; margin: 0 0 5px auto; }
+  .v4-numbers-gt { white-space: normal; max-width: calc(100vw - 2 * var(--v4-gutter) - 24px); }
+
+  .v4-why-matrix { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .v4-why-panes { grid-column: 1; grid-row: auto; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .v4-why-chip { top: 6px; left: 6px; font-size: 12px; }
+
+  .v4-cite { justify-items: stretch; text-align: left; }
+  .v4-cite-bar { flex-wrap: wrap; }
+  .v4-cite-bib { font-size: 12px; padding: 56px var(--v4-s4) var(--v4-s4); }
+}
+/* touch (after the phone rules, which it overrides): every control of the figure at least 44 px high */
+@media (pointer: coarse) {
+  .v4-numbers-mode > button { min-height: 42px; }             /* 44 with the switch's border */
+  .v4-numbers-pills > button { min-height: 44px; }
+  .nb { --rh: 44px; }                                          /* a bar is a tap target: 44 px */
+  .nb-ob { min-height: 42px; }                                 /* 44 with the switch's border */
+}
+@media (max-width: 719px) and (pointer: coarse) {
+  .nb-ob { min-height: 44px; }                                 /* phones: the tiles sit in a grid without borders */
+}

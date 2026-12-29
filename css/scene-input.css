@@ -1,0 +1,256 @@
+/* scene-input.css - scene "Camera control" (#camctl).
+ * Grammar: GIVEN = red-orange dashed outlines, CAMERA SEAM = magenta dashed, black = never observed, GENERATED = the
+ * full frame with no outline. Outlines belong to the given input (the cameras at the start) and are drawn on it only:
+ * the videos start after the given frame, so every frame they show is generated and carries no outline.
+ */
+
+/* =================================================================== shared */
+/* underlined tab row (secondary choice; a scene keeps one filled segmented control, .v4-switch, for its main one):
+   selected = ink text + 2 px ink rule, others = quiet text + 1 px warm-grey rule; the rule is a pseudo-element so the
+   focus ring (box-shadow in css/v4.css) never replaces it; >= 40 px hit area */
+.v4-input-tabs { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 1.5vw, 22px); }
+.v4-input-tabs > button {
+  position: relative; display: inline-flex; align-items: flex-end; justify-content: flex-start;
+  min-height: var(--v4-ctl-h, 40px); padding: 0 1px 10px; border: 0; border-radius: 0; background: none;
+  color: var(--v4-ink-q); font-size: 13.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-align: left;
+  transition: color var(--v4-t1) var(--v4-ease);
+}
+.v4-input-tabs > button::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #d3cdc2;
+  transition: background-color var(--v4-t1) var(--v4-ease);
+}
+.v4-input-tabs > button:hover { color: var(--v4-ink); }
+.v4-input-tabs > button:active::after { background: var(--v4-ink-q); }
+.v4-input-tabs > button[aria-checked="true"] { color: var(--v4-ink); }
+.v4-input-tabs > button[aria-checked="true"]::after { height: 2px; background: var(--v4-ink); }
+.v4-input-tabs > button[hidden] { display: none; }
+
+/* waiting for a newly chosen clip: a 2 px line along the picture's bottom edge (shown after 250 ms, until it plays);
+   a sweeping segment, a still line under reduced motion. Blended by difference, so it reads on dark imagery and on
+   the empty (paper) gate alike. */
+.v4-input-wait {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 2px; overflow: hidden; pointer-events: none;
+  background: rgba(255, 255, 255, 0.3); mix-blend-mode: difference; opacity: 0; transition: opacity var(--v4-t1) linear;
+}
+.v4-input-wait::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 32%;
+  background: #fff; transform: translateX(-100%);
+}
+.is-waiting > .v4-input-wait { opacity: 1; }
+html.v4-js:not(.v4-reduced) .is-waiting > .v4-input-wait::after { animation: v4-input-wait 1.15s var(--v4-ease-io) infinite; }
+html.v4-reduced .v4-input-wait::after { width: 100%; transform: none; opacity: 0.75; }
+@keyframes v4-input-wait { to { transform: translateX(320%); } }
+
+/* labels on the pictures: the page's one label - 12.5 px / 1.2, the name 600 and what follows the
+   " · " 400, padding 6 / 9 px, 10 px in from the corner, no shadow; light paper (given / neutral / PwP) */
+.v4-camctl-tag {
+  padding: 6px 9px;
+  background: rgba(251, 250, 248, 0.94); color: var(--v4-ink); font: 400 12.5px/1.2 var(--v4-sans); white-space: nowrap;
+  pointer-events: none;
+}
+.v4-camctl-tag b { font-weight: 600; }
+/* PwP's own tag (the camera path's output) carries the page's accent as on #versus / #why: a 3 px
+   bar on the left edge and the name in it */
+.v4-camctl-tag--out { box-shadow: inset 3px 0 0 var(--v4-accent, #1b4f72); padding-left: 12px; }
+.v4-camctl-tag--out b { color: var(--v4-accent, #1b4f72); }
+.v4-camctl-tp { margin-top: calc(var(--v4-mark-off) + 10px); }
+.v4-camctl-tp .v4-scrub { flex: 1 1 160px; }
+.v4-camctl-screen .v4-slate { margin-top: var(--v4-s2); }
+
+/* =================================================================== Camera control */
+/* the pinned run (wide screens): the stage is as tall as its content and sticks centred in the room above the page
+   reel (never closer than 24 px to the top), so the gaps into and out of the scene are the page's scene gap; the run
+   is the stage's height plus 150svh of scrolling. --v4-camctl-sh (the stage's height) is set by js/scene-input.js;
+   without it the run falls back to the full-screen stage. */
+.v4-camctl-run { --v4-pin-h: calc(150svh + var(--v4-camctl-sh, 100svh)); --v4-camctl-chrome: 330px; }
+.v4-camctl-run:not(.is-pinned) { height: auto; }
+.v4-camctl-run:not(.is-pinned) .v4-camctl-stage { position: relative; height: auto; overflow: visible; }
+.v4-camctl-run.is-pinned .v4-camctl-stage {
+  height: auto; overflow: visible;
+  top: max(24px, calc((100svh - var(--v4-reel-h) - 14px - var(--v4-camctl-sh, 100svh)) / 2));
+}
+.v4-camctl-grid { align-items: start; row-gap: 0; }
+/* heading and sentence at the page's sizes; the sentence sits on the heading's last baseline */
+.v4-camctl-head { grid-column: 1 / span 8; grid-row: 1; align-self: start; align-self: last baseline; margin-bottom: var(--v4-head-gap, clamp(24px, 4vh, 44px)); }
+.v4-camctl-say { grid-column: 9 / -1; grid-row: 2; align-self: start; margin: -0.32em 0 var(--v4-s5); }   /* first line's cap height on the film's top edge */
+.v4-camctl-screen { grid-column: 1 / span 8; grid-row: 2 / span 2; min-width: 0; }
+.v4-camctl-run.is-pinned .v4-camctl-screen { max-width: calc((100svh - var(--v4-camctl-chrome)) * 2); }
+.v4-camctl-side { grid-column: 9 / -1; grid-row: 3; display: grid; gap: var(--v4-s4); align-content: start; min-width: 0; }
+
+/* ---------- the screen */
+.v4-camctl-gate {
+  --v4-ar: 2 / 1; --v4-camctl-cut: 50%;
+  background: var(--v4-void);
+  touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.v4-camctl-gate [hidden] { display: none !important; }
+.v4-camctl-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; }
+.v4-camctl-outs video, .v4-camctl-ctlbox video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; background: transparent; }
+.v4-camctl-out { opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); }
+.v4-camctl-out.is-on { opacity: 1; }
+.v4-camctl-ctlbox { z-index: 1; clip-path: inset(0 calc(100% - var(--v4-camctl-cut)) 0 0); }
+.v4-camctl-ctlbox video:not(.is-on) { visibility: hidden; }
+.v4-camctl-screen.is-given .v4-camctl-ctlbox { visibility: hidden; }
+.v4-camctl-gate > .v4-camctl-given { z-index: 2; object-fit: fill; opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); pointer-events: none; }
+.v4-camctl-screen.is-given .v4-camctl-given { opacity: 1; }
+.v4-camctl-marks { z-index: 3; pointer-events: none; overflow: visible; opacity: 0; transition: opacity var(--v4-t1) linear; }
+.v4-camctl-screen.is-t0 .v4-camctl-marks { opacity: 1; transition-duration: var(--v4-t2); }
+.v4-camctl-slice { fill: none; stroke: var(--v4-obs); stroke-width: 1.6; stroke-dasharray: var(--v4-dash); vector-effect: non-scaling-stroke; }
+.v4-camctl-seam { stroke: var(--v4-seam); stroke-width: 1.6; stroke-dasharray: var(--v4-seam-dash); vector-effect: non-scaling-stroke; }
+
+.v4-camctl-tag {
+  position: absolute; z-index: 4; top: 10px; left: 10px; margin: 0;
+  display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 20px);
+  transition: opacity var(--v4-t1) var(--v4-ease);
+}
+.v4-camctl-tag .v4-sw { width: 10px; height: 10px; }
+.v4-camctl-screen.has-ctl .v4-camctl-tag--out { left: auto; right: 10px; }
+/* the tag that leaves goes at once, the one that arrives fades in (never two tags over each other) */
+.v4-camctl-screen.is-given .v4-camctl-tag--out,
+.v4-camctl-screen.is-given .v4-camctl-tag--ctl,
+.v4-camctl-screen:not(.is-given) .v4-camctl-tag--given { opacity: 0; transition-duration: 0s; }
+.v4-camctl-tag.is-covered { opacity: 0; }
+.v4-camctl-tag__short { display: none; }
+.v4-camctl-tag.is-short .v4-camctl-tag__long { display: none; }
+.v4-camctl-tag.is-short .v4-camctl-tag__short { display: inline; }
+.v4-camctl-sw-ctl {
+  display: inline-block; width: 10px; height: 10px; flex: none; background-color: #1c1d20;
+  background-image: radial-gradient(circle, #d8d4c8 0.9px, transparent 1.1px); background-size: 3px 3px;
+}
+
+.v4-camctl-cue {
+  position: absolute; z-index: 4; left: 12px; bottom: 12px; margin: 0;
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255, 255, 255, 0.9); font: 400 12.5px/1.2 var(--v4-sans);
+  opacity: 0; transition: opacity var(--v4-t2) var(--v4-ease); pointer-events: none;
+}
+.v4-camctl-screen.is-scroll.is-given .v4-camctl-cue { opacity: 1; }
+.v4-camctl-cue i { position: relative; display: block; width: 1px; height: 22px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.v4-camctl-cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff; }
+html.v4-js:not(.v4-reduced) .v4-camctl-cue i::after { animation: v4-camctl-drop 1.8s var(--v4-ease-io) infinite; }
+@keyframes v4-camctl-drop { to { top: 100%; } }
+
+/* the divider between control input and PwP output */
+.v4-camctl-cut {
+  position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--v4-camctl-cut); width: 0;
+  border-left: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); pointer-events: none;
+}
+.v4-camctl-screen.is-given .v4-camctl-cut { visibility: hidden; }
+.v4-camctl-knob {
+  position: absolute; left: -1px; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: #fff; color: var(--v4-ink); cursor: ew-resize; pointer-events: auto; touch-action: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+  transition: transform var(--v4-t1) var(--v4-ease);
+}
+.v4-camctl-knob svg { width: 18px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v4-camctl-screen.is-cutting .v4-camctl-knob, .v4-camctl-knob:hover { transform: scale(1.08); }
+/* a finger, at any width: the knob takes a press over the page's control height (44 px), whatever size it looks
+   (40 px here; 34 px on phones, where the rule below sets the same area) */
+@media (pointer: coarse) {
+  .v4-camctl-knob::before { content: ""; position: absolute; inset: calc((40px - var(--v4-ctl-h, 44px)) / 2); border-radius: 50%; }
+}
+.v4-camctl-screen.has-ctl:not(.is-given) .v4-camctl-gate { cursor: ew-resize; }
+.v4-camctl-tp .v4-camctl-t0 { min-height: var(--v4-ctl-h, 40px); padding: 0 12px; font-size: 13.5px; }
+.v4-camctl-tp .v4-camctl-t0:hover { background: rgba(20, 21, 24, 0.05); color: var(--v4-ink); }
+.v4-camctl-tp .v4-camctl-t0:active { background: rgba(20, 21, 24, 0.1); }
+.v4-camctl-tp .v4-camctl-t0[aria-pressed="true"] { border-color: var(--v4-obs); color: var(--v4-obs-ink); border-style: dashed; background: rgba(255, 90, 54, 0.06); }
+.v4-camctl-tp .v4-camctl-t0[aria-pressed="true"]:hover { background: rgba(255, 90, 54, 0.11); }
+.v4-camctl-tp .v4-camctl-t0[aria-pressed="true"]:active { background: rgba(255, 90, 54, 0.16); }
+.v4-camctl-note { max-width: 46ch; min-height: 1.5em; }
+/* the front view of the output: the centre 100 degrees of the playing 360-degree frame, drawn at <= 1 x the ERP's
+   own pixel density (2D canvas, fed by the same video on the same clock) - left, straight and right read at a glance */
+.v4-camctl-front { display: grid; gap: 6px; justify-items: start; }
+.v4-camctl-front__win { position: relative; width: min(100%, 300px); aspect-ratio: 16 / 9; background: var(--v4-void); box-shadow: var(--v4-shadow); overflow: hidden; }
+.v4-camctl-front__cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v4-camctl-front__cap { display: inline-flex; align-items: center; gap: 7px; font-size: var(--v4-fs-xs); color: var(--v4-ink-3); }
+.v4-camctl-front__cap .v4-sw { width: 10px; height: 10px; }
+
+/* ---------- the schematic top view */
+.v4-camctl-mapbox { position: relative; }
+/* the dot field spans the whole drawing (viewBox 300 x 232), the drawing sits on the column's left edge: the top view
+   and the front view under it share one left edge (and, at full height, one width: 297 vs 300 px) */
+.v4-camctl-map {
+  --v4-camctl-map-h: min(230px, 27svh);
+  width: min(100%, calc(var(--v4-camctl-map-h) * 300 / 232)); height: auto; overflow: visible; margin: 0;
+}
+.v4-camctl-mapnote { margin-top: 2px; font-size: var(--v4-fs-xs); color: var(--v4-ink-3); }
+.v4-camctl-grid circle { fill: var(--v4-ink-4); opacity: 0.5; }
+.v4-camctl-track { fill: none; stroke: var(--v4-ink-4); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.v4-camctl-trail { fill: none; stroke: var(--v4-ink-3); stroke-width: 2; stroke-linecap: round; }
+.v4-camctl-route.is-sel .v4-camctl-track { stroke: var(--v4-line-2); stroke-width: 3.2; stroke-dasharray: none; }
+.v4-camctl-route.is-sel .v4-camctl-trail { stroke: var(--v4-ink); stroke-width: 3.2; }
+.v4-camctl-hit { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; pointer-events: stroke; }
+.v4-camctl-route:hover .v4-camctl-track { stroke: var(--v4-ink-3); }
+.v4-camctl-name { font: 400 12.5px/1 var(--v4-sans); fill: var(--v4-ink-3); pointer-events: none; }   /* map labels: 12.5 */
+.v4-camctl-route.is-sel .v4-camctl-name { fill: var(--v4-ink); font-weight: 600; }
+.v4-camctl-car { fill: var(--v4-ink-4); }
+.v4-camctl-route.is-sel .v4-camctl-car { fill: var(--v4-ink); }
+.v4-camctl-ringbase { fill: var(--v4-paper); stroke: var(--v4-line-2); stroke-width: 1; }
+.v4-camctl-ringcam { fill: none; stroke: var(--v4-obs); stroke-width: 3; }
+.v4-camctl-ringseam { stroke: var(--v4-seam); stroke-width: 1.4; }
+.v4-camctl-start { fill: var(--v4-ink); }
+.v4-camctl-t0label { font: 600 12.5px/1 var(--v4-sans); fill: var(--v4-obs-ink); }
+
+/* ---------- path buttons (a radiogroup in the segmented-switch frame) */
+.v4-camctl-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v4-camctl-paths.is-single { grid-template-columns: minmax(0, 1fr); }
+.v4-camctl-paths > .v4-camctl-path {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 8px;
+  min-height: 56px; padding: 8px 10px; text-align: left; white-space: normal; color: var(--v4-ink-3);
+}
+.v4-camctl-glyph { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v4-camctl-path__t { display: grid; gap: 2px; min-width: 0; }
+.v4-camctl-path__t b { font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+/* hover 5 % ink, pressed 10 % (the chosen path stays solid ink) */
+.v4-camctl-paths > .v4-camctl-path:not([aria-checked="true"]):hover { background: rgba(20, 21, 24, 0.05); color: var(--v4-ink); }
+.v4-camctl-paths > .v4-camctl-path:not([aria-checked="true"]):active { background: rgba(20, 21, 24, 0.1); }
+/* the scene: underlined tabs in equal thirds under the path switch */
+
+/* wide screens: the note under the switches only repeated the tags on the picture ("Control input · point cloud",
+   "PwP · right turn"); it stays for screen readers (it is a live region). Phones keep it: their tags are short. */
+@media (min-width: 720px) {
+  .v4-camctl-note {
+    position: absolute !important; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+/* the pinned run: the side column (top view, front view, paths, scenes) stays within the stage, scene switch in view */
+@media (min-width: 1100px) {
+  .v4-camctl-side { gap: var(--v4-s3); }
+  .v4-camctl-paths > .v4-camctl-path { min-height: 50px; }
+}
+@media (min-width: 1100px) and (max-width: 1239px) {     /* narrow side column: path names stay on one line */
+  .v4-camctl-paths > .v4-camctl-path { grid-template-columns: 18px minmax(0, 1fr); gap: 6px; padding: 8px 7px; }
+  .v4-camctl-paths .v4-camctl-glyph { width: 18px; height: 18px; }
+}
+@media (min-width: 1100px) and (max-height: 820px) {
+  .v4-camctl-map { --v4-camctl-map-h: min(230px, 25svh); }
+  .v4-camctl-front__win { width: min(100%, 272px); }
+}
+
+/* =================================================================== responsive */
+@media (max-width: 1099px) {
+  .v4-camctl-head { grid-column: 1 / -1; }
+  .v4-camctl-say { grid-column: 1 / span 9; grid-row: 2; margin: 0 0 var(--v4-head-gap, clamp(24px, 4vh, 44px)); }
+  .v4-camctl-screen { grid-column: 1 / -1; grid-row: 3; }
+  .v4-camctl-side { grid-column: 1 / -1; grid-row: 4; margin-top: var(--v4-s5); grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); column-gap: var(--v4-s5); align-items: start; }
+  .v4-camctl-mapbox { grid-row: 1 / span 3; }
+}
+@media (max-width: 719px) {
+  .v4-camctl-say { grid-column: 1 / -1; }
+  .v4-camctl-side { grid-template-columns: minmax(0, 1fr); gap: var(--v4-s3); }
+  .v4-camctl-mapbox { grid-row: auto; }
+  .v4-camctl-map { --v4-camctl-map-h: 232px; }   /* (not pinned here) as wide as the front view under it: 300 px */
+  .v4-camctl-paths > .v4-camctl-path { min-height: 48px; padding: 6px 7px; gap: 6px; grid-template-columns: 18px minmax(0, 1fr); }
+  .v4-camctl-glyph { width: 18px; height: 18px; }
+  .v4-camctl-path__t b { font-size: 12.5px; }
+  .v4-camctl-tp { gap: var(--v4-s2); }
+  .v4-camctl-tp .v4-camctl-t0 { order: 5; }
+  .v4-camctl-tag { font-size: 12px; top: 6px; left: 6px; max-width: calc(100% - 12px); }
+  .v4-camctl-screen.has-ctl .v4-camctl-tag--out { right: 6px; }
+  .v4-camctl-knob { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  /* the knob stays 34 px to the eye; it takes a press over the page's control height (44 px on touch) */
+  .v4-camctl-knob::before { content: ""; position: absolute; inset: calc((34px - var(--v4-ctl-h, 44px)) / 2); border-radius: 50%; }
+  .v4-camctl-cue { left: 8px; bottom: 8px; font-size: 12px; }
+}

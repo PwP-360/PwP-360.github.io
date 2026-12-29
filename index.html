@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="description" content="PwP: Panoramas without Panoramas. Camera-controlled 360-degree video from any view via perspective-only adaptation.">
+<title>PwP: Panoramas without Panoramas</title>
+<link rel="icon" href="img/pwp-icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/pwp-icon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/showcase-reel.css">
+<link rel="stylesheet" href="css/scene-input.css">
+<link rel="stylesheet" href="css/scene-look.css">
+<link rel="stylesheet" href="css/scene-proof.css">
+<script src="data/offline-media.js"></script>
+<script src="js/pwp-offline.js"></script>
+<script src="data/teaser.js" defer></script>
+<script src="data/showcase-reel.js" defer></script>
+<script src="data/camctl.js" defer></script>
+<script src="data/camctl-stage.js" defer></script>
+<script src="data/look.js" defer></script>
+<script src="data/proof.js" defer></script>
+<script src="js/v4.js" defer></script>
+<script src="js/v4-film.js" defer></script>
+<script src="js/showcase-reel.js" defer></script>
+<script src="js/scene-input.js" defer></script>
+<script src="js/scene-look.js" defer></script>
+<script src="js/scene-proof.js" defer></script>
+</head>
+<body>
+<a class="v4-skip" href="#showcase">Skip the film</a>
+
+<header class="v4-open" id="top" aria-labelledby="v4-title">
+  <div class="v4-frame v4-open__stack">
+    <h1 class="v4-title" id="v4-title"><span class="v4-sr">PwP: </span><span class="v4-title__w v4-title__w--gen">Panoramas</span> <span class="v4-title__with">without</span> <span class="v4-title__w v4-title__w--given">Panoramas</span></h1>
+
+    <div class="v4-people">
+      <ul class="v4-people__names" aria-label="Authors"><li><a href="https://louisonlu.github.io/" target="_blank" rel="noopener">Louison Lu</a><sup>1*</sup></li><li><a href="https://www.linkedin.com/in/qi-pan-179050384/" target="_blank" rel="noopener">Qi Pan</a><sup>1*</sup></li><li><a href="https://koi953215.github.io/" target="_blank" rel="noopener">Ting-Hsuan Chen</a><sup>1*‡</sup></li><li><a href="https://scholar.google.com/citations?user=cL4bNBwAAAAJ" target="_blank" rel="noopener">Xinyu Huang</a><sup>2</sup></li><li><a href="https://hewenbin.github.io/" target="_blank" rel="noopener">Wenbin He</a><sup>2</sup></li><li><a href="https://henryzhangzhy.github.io/" target="_blank" rel="noopener">Hengyuan Zhang</a><sup>2</sup></li><li><a href="https://choyingw.github.io/" target="_blank" rel="noopener">Cho-Ying Wu</a><sup>2§</sup></li><li><a href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>1</sup></li><li><a href="https://www.liu-ren.com/" target="_blank" rel="noopener">Liu Ren</a><sup>2</sup></li></ul>
+      <p class="v4-people__roles"><span><sup>*</sup>Equal contribution</span><span><sup>‡</sup>Project lead</span><span><sup>§</sup>Project supervisor</span></p>
+      <ul class="v4-people__orgs" aria-label="Affiliations">
+        <li><sup>1</sup><img src="img/logos/usc.svg" alt="University of Southern California" class="v4-org v4-org--usc" width="274" height="59"></li>
+        <li><sup>2</sup><img src="img/logos/bosch.svg" alt="Bosch Research" class="v4-org v4-org--bosch" width="433" height="97"></li>
+      </ul>
+      <p class="v4-people__links">
+        <span class="v4-pill v4-pill--soon" role="link" aria-disabled="true" aria-label="Paper, coming soon" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg><span>Paper</span><small>soon</small></span>
+        <span class="v4-pill v4-pill--soon" role="link" aria-disabled="true" aria-label="Code, coming soon" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Code</span><small>soon</small></span>
+      </p>
+    </div>
+
+    <p class="v4-legend" aria-hidden="true"><span><i class="v4-sw v4-sw--gen"></i>PwP’s output</span><span><i class="v4-sw v4-sw--given"></i>camera input</span></p>
+    <figure class="v4-screen v4-film" id="film" tabindex="-1" aria-label="Teaser film">
+      <div class="v4-screen__box">
+        <div class="v4-gate">
+          <video disablepictureinpicture class="v4-film__video" data-src="videos/teaser/pwp_teaser.mp4" poster="img/teaser/poster.jpg" width="1920" height="1080" muted playsinline loop preload="none" aria-label="Teaser film, muted: a panoramic prior from scarce 360° video, adaptation from perspective cameras only, then a complete 360° video from any view."></video>
+          <button class="v4-film__big" type="button" aria-label="Play the film" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2l9.5 5.8L4 13.8z"/></svg></button>
+        </div>
+        <span class="v4-marks" aria-hidden="true"></span>
+      </div>
+      <div class="v4-film__ui">
+        <button class="v4-play" type="button" aria-label="Play the film"></button>
+        <div class="v4-chapters" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+          <span class="v4-chapters__track" aria-hidden="true"></span><span class="v4-chapters__done" aria-hidden="true"></span>
+        </div>
+        <span class="v4-film__time" aria-hidden="true">0:00</span>
+      </div>
+    </figure>
+
+    <div class="v4-credits">
+      <p class="v4-credits__line">Camera-controlled 360° video from any view, adapted to driving with perspective cameras alone.</p>
+    </div>
+    <a class="v4-open__cue" href="#showcase"><i aria-hidden="true"></i><span>Scroll: sixteen 360° videos by PwP</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="showcase" class="v4-scene v4-showcase" aria-labelledby="showcase-h" data-v4-title="360° results">
+  <div class="v4-showcase-stage">
+    <div class="v4-showcase-plate">
+      <h2 class="v4-head v4-showcase-head" id="showcase-h" data-v4-words><span class="v4-showcase-l">All 360°.</span> <span class="v4-showcase-l">All by <em>PwP.</em></span></h2>
+      <p class="v4-say v4-showcase-say">Each one is PwP’s complete 360°&nbsp;video, made from a car’s cameras at the first frame or from one 360°&nbsp;frame.</p>
+    </div>
+    <div class="v4-showcase-row" data-row="0" role="group" aria-label="360° videos, first row"><div class="v4-showcase-track"></div></div>
+
+    <div class="v4-showcase-mid">
+      <figure class="v4-screen v4-showcase-feature" id="showcase-feature" aria-labelledby="showcase-what">
+        <div class="v4-screen__box">
+          <div class="v4-gate v4-showcase-gate">
+            <img class="v4-showcase-poster" src="img/showcase/reel/p360_05.jpg" width="1024" height="512" alt="" decoding="async" loading="lazy">
+            <video disablepictureinpicture class="v4-showcase-v" muted playsinline preload="none" aria-hidden="true"></video>
+            <video disablepictureinpicture class="v4-showcase-v" muted playsinline preload="none" aria-hidden="true"></video>
+            <canvas class="v4-showcase-gl" aria-hidden="true"></canvas>
+          </div>
+          <span class="v4-marks" aria-hidden="true"></span>
+        </div>
+        <div class="v4-showcase-time" role="group" aria-label="Choose a 360° video"></div>
+        <figcaption class="v4-slate v4-showcase-slate">
+          <span class="v4-showcase-what" id="showcase-what"><b>PwP · 360° video</b></span>
+          <span class="v4-slate__r v4-showcase-ctl">
+            <span class="v4-showcase-count v4-num" aria-hidden="true">01 / 16</span>
+            <button class="v4-showcase-btn" type="button" data-go="-1" aria-label="Previous video"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg></button>
+            <button class="v4-showcase-btn v4-showcase-pause" type="button" aria-pressed="false" aria-label="Pause the reel"></button>
+            <button class="v4-showcase-btn" type="button" data-go="1" aria-label="Next video"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5L8 6 4.5 9.5"/></svg></button>
+          </span>
+        </figcaption>
+        <p class="v4-sr v4-showcase-live" aria-live="polite"></p>
+      </figure>
+    </div>
+
+    <div class="v4-showcase-row" data-row="1" role="group" aria-label="360° videos, second row"><div class="v4-showcase-track"></div></div>
+    <div class="v4-showcase-srcbox" aria-hidden="true"><video disablepictureinpicture class="v4-showcase-tilesrc" muted playsinline loop preload="none"></video></div>
+  </div>
+
+  <div class="v4-frame v4-showcase-gridwrap" hidden>
+    <div class="v4-showcase-grid" role="group" aria-label="360° videos generated by PwP"></div>
+  </div>
+
+  <dialog class="v4-showcase-dlg" aria-labelledby="showcase-dlg-t">
+    <div class="v4-showcase-dlg__bar">
+      <p class="v4-showcase-dlg__t" id="showcase-dlg-t"></p>
+      <button class="v4-btn v4-btn--quiet v4-showcase-dlg__x" type="button">Close</button>
+    </div>
+    <figure class="v4-screen v4-showcase-dlg__fig" data-v4-keys tabindex="-1">
+      <div class="v4-screen__box">
+        <div class="v4-gate">
+          <video disablepictureinpicture class="v4-showcase-dlg__v" width="1024" height="512" muted playsinline preload="none" aria-label="PwP’s 360° video, shown as a flat 360° frame"></video>
+          <canvas class="v4-showcase-dlg__pan" tabindex="0" role="slider" aria-label="Turn the 360° view: drag, or use the arrow keys" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-valuetext="facing ahead"></canvas>
+          <span class="v4-showcase-dlg__hint" aria-hidden="true"><svg viewBox="0 0 20 12" focusable="false"><path d="M6.5 1.5L1.5 6l5 4.5M13.5 1.5l5 4.5-5 4.5"/></svg>Drag to turn</span>
+        </div>
+        <span class="v4-marks" aria-hidden="true"></span>
+      </div>
+      <div class="v4-transport v4-showcase-dlg__tp">
+        <button class="v4-play" type="button" aria-label="Play"></button>
+        <input class="v4-scrub" type="range" min="0" max="91" value="0" step="any" aria-label="Playback position">
+        <span class="v4-showcase-dlg__nav">
+          <button class="v4-showcase-btn" type="button" data-dlg-go="-1" aria-label="Previous video"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg></button>
+          <button class="v4-showcase-btn" type="button" data-dlg-go="1" aria-label="Next video"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5L8 6 4.5 9.5"/></svg></button>
+        </span>
+      </div>
+    </figure>
+  </dialog>
+</section>
+
+<section id="inside" class="v4-scene" aria-labelledby="inside-h" data-v4-title="Step inside">
+  <div class="v4-frame v4-inside">
+    <div class="v4-inside-top">
+      <h2 class="v4-head v4-inside-head" id="inside-h" data-v4-words><span class="v4-inside-line">Step inside.</span> <span class="v4-inside-line"><em>Drag</em> to look around.</span></h2>
+    </div>
+    <div class="v4-inside-stage">
+      <figure class="v4-screen v4-inside-screen" id="inside-screen">
+        <div class="v4-screen__box">
+          <div class="v4-gate v4-inside-win" tabindex="0" role="application" aria-roledescription="360° viewer" aria-label="PwP’s 360° video. Drag or use the arrow keys to look around, plus and minus to zoom, 0 to reset, Space to play or pause." aria-describedby="inside-live">
+            <img class="v4-inside-flat" src="img/explore/p360_06.jpg" width="1024" height="512" alt="" decoding="async" loading="lazy">
+            <span class="v4-inside-hint" aria-hidden="true"><svg viewBox="0 0 26 12" focusable="false"><path d="M1.5 6h23M5.5 2L1.5 6l4 4M20.5 2l4 4-4 4"/></svg><span>Drag to look around</span></span>
+          </div>
+          <span class="v4-marks" aria-hidden="true"></span>
+        </div>
+        <figcaption class="v4-slate"><span class="v4-inside-what"><b>360-1M</b></span><span class="v4-slate__r v4-inside-look" aria-hidden="true"></span></figcaption>
+        <span class="v4-sr v4-inside-live" id="inside-live" aria-live="polite"></span>
+      </figure>
+      <div class="v4-inside-deck">
+        <div class="v4-inside-mapwrap">
+          <div class="v4-inside-map" aria-hidden="true">
+            <video disablepictureinpicture class="v4-inside-src" data-src="videos/showcase/reel/p360_06.mp4" poster="img/explore/p360_06.jpg" width="1024" height="512" muted playsinline preload="none"></video>
+            <svg class="v4-inside-foot" viewBox="0 0 1024 512" preserveAspectRatio="none" focusable="false"><path d=""/></svg>
+          </div>
+          <p class="v4-small v4-inside-mapcap">The whole 360° frame; the outline is your view.</p>
+        </div>
+        <div class="v4-inside-ctl">
+          <div class="v4-switch v4-inside-mode" role="radiogroup" aria-label="Projection">
+            <button type="button" role="radio" aria-checked="true" data-mode="fisheye">Fisheye</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="perspective">Perspective</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="planet">Little planet</button>
+          </div>
+          <div class="v4-transport v4-inside-transport">
+            <button class="v4-play" type="button" aria-label="Play"></button>
+            <input class="v4-scrub" type="range" min="0" max="91" value="45" step="any" aria-label="Playback position">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="v4-inside-strip" role="radiogroup" aria-label="360° video"></div>
+</section>
+
+<section id="camctl" class="v4-scene" aria-labelledby="camctl-h" data-v4-title="Camera control">
+  <div class="v4-pin v4-camctl-run" id="camctl-run">
+    <div class="v4-pin__stage v4-camctl-stage">
+      <div class="v4-frame v4-grid12 v4-camctl-grid">
+        <h2 class="v4-head v4-camctl-head" id="camctl-h" data-v4-words>Choose the camera <em>path.</em></h2>
+        <p class="v4-say v4-camctl-say v4-rise">Every path starts from the same initial observation.</p>
+
+        <figure class="v4-screen v4-camctl-screen is-given is-t0" id="camctl-screen" data-v4-keys tabindex="-1" aria-label="Camera control player. Space plays, the arrow keys step through the drive, L, S and R pick a path, G shows the given input." aria-describedby="camctl-what">
+          <div class="v4-screen__box">
+            <div class="v4-gate v4-camctl-gate" id="camctl-gate">
+              <div class="v4-camctl-layer v4-camctl-outs"></div>
+              <div class="v4-camctl-layer v4-camctl-ctlbox" hidden></div>
+              <img class="v4-camctl-layer v4-camctl-given" src="img/anyview/argoverse2_01/input_all.jpg" width="1024" height="512" alt="What the seven cameras gave at the start: seven slices of the panorama; everything black was not given." decoding="async" loading="lazy">
+              <svg class="v4-camctl-layer v4-camctl-marks" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <p class="v4-camctl-tag v4-camctl-tag--given"><i class="v4-sw v4-sw--given" aria-hidden="true"></i><span class="v4-camctl-tag__t"><b>Given at the start</b> · <span class="v4-camctl-tag__q">seven camera slices</span></span></p>
+              <p class="v4-camctl-tag v4-camctl-tag--ctl" hidden><i class="v4-camctl-sw-ctl" aria-hidden="true"></i><span class="v4-camctl-tag__long"><b>Control input</b> · point cloud</span><span class="v4-camctl-tag__short"><b>Control</b></span></p>
+              <p class="v4-camctl-tag v4-camctl-tag--out"><i class="v4-sw v4-sw--gen" aria-hidden="true"></i><span class="v4-camctl-tag__long"><b>PwP</b> · <span class="v4-camctl-tag__name">right turn</span></span><span class="v4-camctl-tag__short"><b>PwP</b></span></p>
+              <p class="v4-camctl-cue" aria-hidden="true"><i></i><span>Scroll to drive</span></p>
+              <div class="v4-camctl-cut" hidden>
+                <button class="v4-camctl-knob" type="button" role="slider" aria-label="Divider: control input on the left, PwP output on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="divider at 50 percent"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M6.5 1.5L1.5 6l5 4.5M13.5 1.5l5 4.5-5 4.5"/></svg></button>
+              </div>
+            </div>
+            <span class="v4-marks" aria-hidden="true"></span>
+          </div>
+          <div class="v4-transport v4-camctl-tp">
+            <button class="v4-play" type="button" aria-label="Play"></button>
+            <input class="v4-scrub" type="range" min="0" max="91" value="0" aria-label="Playback position">
+            <button class="v4-btn v4-btn--quiet v4-camctl-t0" type="button" aria-pressed="true" aria-keyshortcuts="G">Given input</button>
+          </div>
+          <figcaption class="v4-slate"><span class="v4-camctl-what" id="camctl-what"><b>Argoverse 2</b> · at an intersection · three paths from the same initial observation</span></figcaption>
+        </figure>
+
+        <div class="v4-camctl-side">
+          <div class="v4-camctl-mapbox">
+            <svg class="v4-camctl-map" viewBox="0 0 300 232" role="img" aria-label="Top view, schematic: the car starts at the bottom, facing up; the paths fork from the same start." focusable="false"></svg>
+            <p class="v4-camctl-mapnote">Top view</p>
+          </div>
+          <div class="v4-switch v4-camctl-paths" role="radiogroup" aria-label="Camera path"></div>
+          <p class="v4-small v4-camctl-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="versus" class="v4-scene" aria-labelledby="versus-h" data-v4-title="Versus">
+  <div class="v4-frame">
+    <div class="v4-grid12 v4-versus-top">
+      <h2 class="v4-head v4-versus-head" id="versus-h" data-v4-words>Against the baselines, <em>frame by frame.</em></h2>
+    </div>
+    <div class="v4-versus" data-kind="i2v" data-v4-keys tabindex="-1">
+      <div class="v4-versus-bar">
+        <div class="v4-versus-tabs" role="tablist" aria-label="Comparison">
+          <button type="button" role="tab" id="versus-tab-i2v" aria-selected="true" aria-controls="versus-panel" data-kind="i2v">Image <span aria-hidden="true">→</span><span class="v4-sr">to</span> 360°</button>
+          <button type="button" role="tab" id="versus-tab-v2v" aria-selected="false" aria-controls="versus-panel" data-kind="v2v" tabindex="-1">Video <span aria-hidden="true">→</span><span class="v4-sr">to</span> 360°</button>
+        </div>
+      </div>
+      <div class="v4-versus-panel" id="versus-panel" role="tabpanel" aria-labelledby="versus-tab-i2v">
+        <div class="v4-versus-sub">
+          <div class="v4-versus-strip" role="radiogroup" aria-label="Clip"></div>
+          <p class="v4-slate v4-versus-slate"><span class="v4-versus-what"><b>Clip 1</b> of 2</span></p>
+        </div>
+        <div class="v4-versus-run">
+          <div class="v4-versus-grid" tabindex="0" role="group" aria-label="Synchronized panels. Space plays or pauses."></div>
+          <div class="v4-stickbar v4-versus-tools">
+            <div class="v4-transport v4-versus-transport">
+              <button class="v4-play" type="button" aria-label="Play"></button>
+              <input class="v4-scrub" type="range" min="0" max="23" value="0" step="any" aria-label="Playback position">
+            </div>
+          </div>
+        </div>
+        <span class="v4-sr v4-versus-live" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers" class="v4-scene" aria-labelledby="numbers-h" data-v4-title="Numbers">
+  <div class="v4-frame v4-numbers">
+    <div class="v4-grid12 v4-numbers-intro">
+      <h2 class="v4-head v4-numbers-head" id="numbers-h" data-v4-words>Ahead of the baselines, even from <em>one view.</em></h2>
+      <p class="v4-say v4-numbers-say v4-rise" data-t="t1"><span class="v4-numbers-say__t" data-t="t1">Under single-view, PwP outperforms the video baselines on every metric, though they see the whole video of that view and PwP only its first frame.</span><span class="v4-numbers-say__t" data-t="t2">PwP (multi-view) is best on every metric on Waymo + Argoverse 2 and nuScenes; on 360‑1M, PwP stays comparable to PwP†.</span><span class="v4-numbers-say__t" data-t="t3">On 360‑1M driving scenes, PwP has the lowest mean error on every camera-path metric.</span></p>
+    </div>
+    <figure class="v4-numbers-fig" id="numbers-fig" aria-labelledby="numbers-fig-cap">
+      <div class="v4-numbers-top">
+        <div class="v4-numbers-views" role="tablist" aria-label="Paper table" hidden>
+          <button type="button" role="tab" id="numbers-v-t1" aria-selected="true" aria-controls="numbers-stage" data-view="t1">Against baselines <span class="v4-numbers-views__no">Table 1</span></button>
+          <button type="button" role="tab" id="numbers-v-t2" aria-selected="false" aria-controls="numbers-stage" data-view="t2" tabindex="-1">Ablation <span class="v4-numbers-views__no">Table 2</span></button>
+          <button type="button" role="tab" id="numbers-v-t3" aria-selected="false" aria-controls="numbers-stage" data-view="t3" tabindex="-1">Camera path <span class="v4-numbers-views__no">Table 3</span></button>
+          <span class="v4-numbers-views__ink" aria-hidden="true"></span>
+        </div>
+        <div class="v4-switch v4-numbers-mode" role="radiogroup" aria-label="Show the numbers as" hidden>
+          <button type="button" role="radio" aria-checked="true" data-mode="chart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1v14" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M2 2.5h12v3H2zM2 6.5h9v3H2zM2 10.5h6v3H2z"/></svg>Chart</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="table"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5h14M1 8h14M1 12.5h14M6 1.5v13" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Table</button>
+        </div>
+      </div>
+      <div class="v4-numbers-keyrow" hidden>
+        <div class="v4-numbers-key" role="toolbar" aria-label="Methods: arrow keys move, Enter lights a method in every cell"></div>
+        <p class="v4-numbers-mini" aria-hidden="true"></p>
+      </div>
+      <div class="v4-numbers-pills" role="radiogroup" aria-label="Metric" hidden></div>
+      <div class="v4-numbers-stage" id="numbers-stage" role="tabpanel" aria-labelledby="numbers-v-t1">
+        <div class="v4-numbers-chart" hidden></div>
+        <div class="v4-numbers-paper" id="numbers-paper">
+      <div class="v4-numbers-ptab" data-view="t1">
+        <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 1 · Against baselines</span><span><b>Bold</b> best in each setting · <u>underline</u> second best, as in the paper</span></p>
+        <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
+<table class="v4-table v4-numbers-t" data-t="t1">
+<caption class="v4-sr">Paper Table 1: quantitative comparison with external baselines. Video-to-360° baselines get the center-view video and image-to-360° baselines the complete 360° first frame; PwP gets the first frame only: of the center view (single-view), of every camera (multi-view) or the complete 360° frame (full-view).</caption>
+<thead><tr><th scope="col">Method</th><th scope="col" data-m="psnr">PSNR<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="ssim">SSIM<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="qalign">Q-Align<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="lpips">LPIPS<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><th scope="col" data-m="fvd">FVD<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><th scope="col" data-m="fid">FID<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th></tr></thead>
+<tbody data-r="wa2">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">Waymo + Argoverse 2<span class="v4-numbers-gh"> · baselines get the center-view video, PwP (single-view) its first frame only, PwP (multi-view) the first frame of every camera</span></span></th></tr>
+<tr data-who="argus"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Argus</th><td data-m="psnr">11.61</td><td data-m="ssim">0.268</td><td data-m="qalign">0.273</td><td data-m="lpips">0.573</td><td data-m="fvd">585.30</td><td data-m="fid">73.57</td></tr>
+<tr data-who="viewpoint"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>ViewPoint</th><td data-m="psnr">9.40</td><td data-m="ssim">0.175</td><td data-m="qalign">0.191</td><td data-m="lpips">0.701</td><td data-m="fvd">1209.48</td><td data-m="fid">124.08</td></tr>
+<tr data-who="imagine360"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>Imagine360</th><td data-m="psnr">10.41</td><td data-m="ssim">0.206</td><td data-m="qalign">0.308</td><td data-m="lpips">0.609</td><td data-m="fvd">1002.28</td><td data-m="fid">92.23</td></tr>
+<tr class="is-ours" data-who="pwp_sv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--ring is-ours" aria-hidden="true"></i>PwP (single-view)</th><td data-m="psnr" class="is-second">16.72<span class="v4-sr"> (second best)</span></td><td data-m="ssim" class="is-second">0.476<span class="v4-sr"> (second best)</span></td><td data-m="qalign" class="is-second">0.379<span class="v4-sr"> (second best)</span></td><td data-m="lpips" class="is-second">0.319<span class="v4-sr"> (second best)</span></td><td data-m="fvd" class="is-second">417.14<span class="v4-sr"> (second best)</span></td><td data-m="fid" class="is-second">64.18<span class="v4-sr"> (second best)</span></td></tr>
+<tr class="is-ours" data-who="pwp_mv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (multi-view)</th><td data-m="psnr" class="is-best">19.67<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.549<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.387<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.294<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">256.02<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">58.96<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="nus">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">nuScenes<span class="v4-numbers-gh"> · baselines get the center-view video, PwP (single-view) its first frame only, PwP (multi-view) the first frame of every camera</span></span></th></tr>
+<tr data-who="argus"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Argus</th><td data-m="psnr">11.51</td><td data-m="ssim">0.288</td><td data-m="qalign">0.252</td><td data-m="lpips">0.575</td><td data-m="fvd">985.82</td><td data-m="fid">104.68</td></tr>
+<tr data-who="viewpoint"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>ViewPoint</th><td data-m="psnr">9.85</td><td data-m="ssim">0.222</td><td data-m="qalign">0.180</td><td data-m="lpips">0.692</td><td data-m="fvd">1530.29</td><td data-m="fid">147.28</td></tr>
+<tr data-who="imagine360"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>Imagine360</th><td data-m="psnr">11.58</td><td data-m="ssim">0.217</td><td data-m="qalign">0.296</td><td data-m="lpips">0.587</td><td data-m="fvd">1062.69</td><td data-m="fid">92.66</td></tr>
+<tr class="is-ours" data-who="pwp_sv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--ring is-ours" aria-hidden="true"></i>PwP (single-view)</th><td data-m="psnr" class="is-second">17.12<span class="v4-sr"> (second best)</span></td><td data-m="ssim" class="is-second">0.425<span class="v4-sr"> (second best)</span></td><td data-m="qalign" class="is-second">0.371<span class="v4-sr"> (second best)</span></td><td data-m="lpips" class="is-second">0.384<span class="v4-sr"> (second best)</span></td><td data-m="fvd" class="is-second">526.59<span class="v4-sr"> (second best)</span></td><td data-m="fid" class="is-second">60.46<span class="v4-sr"> (second best)</span></td></tr>
+<tr class="is-ours" data-who="pwp_mv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (multi-view)</th><td data-m="psnr" class="is-best">18.49<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.494<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.385<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.315<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">303.83<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">55.84<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="d360fv">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">360-1M · driving scenes<span class="v4-numbers-gh"> · every method gets a complete 360° first frame</span></span></th></tr>
+<tr data-who="genex"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>GenEx</th><td data-m="psnr" class="is-second">14.82<span class="v4-sr"> (second best)</span></td><td data-m="ssim" class="is-second">0.554<span class="v4-sr"> (second best)</span></td><td data-m="qalign" class="is-second">0.306<span class="v4-sr"> (second best)</span></td><td data-m="lpips" class="is-second">0.438<span class="v4-sr"> (second best)</span></td><td data-m="fvd">2042.18</td><td data-m="fid">74.99</td></tr>
+<tr data-who="evoworld"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>EvoWorld</th><td data-m="psnr">14.16</td><td data-m="ssim">0.545</td><td data-m="qalign">0.288</td><td data-m="lpips">0.477</td><td data-m="fvd">1955.93</td><td data-m="fid">90.83</td></tr>
+<tr data-who="omniroam"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>OmniRoam</th><td data-m="psnr">14.21</td><td data-m="ssim">0.534</td><td data-m="qalign">0.261</td><td data-m="lpips">0.441</td><td data-m="fvd" class="is-second">1952.53<span class="v4-sr"> (second best)</span></td><td data-m="fid" class="is-second">62.51<span class="v4-sr"> (second best)</span></td></tr>
+<tr class="is-ours" data-who="pwp_fv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (full-view)</th><td data-m="psnr" class="is-best">17.22<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.590<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.435<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.268<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">521.60<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">32.54<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="g360sv">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">360-1M · general scenes, single view<span class="v4-numbers-gh"> · baselines get the center-view video, PwP (single-view) its first frame only</span></span></th></tr>
+<tr data-who="argus"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Argus</th><td data-m="psnr" class="is-second">11.85<span class="v4-sr"> (second best)</span></td><td data-m="ssim" class="is-second">0.340<span class="v4-sr"> (second best)</span></td><td data-m="qalign">0.246</td><td data-m="lpips" class="is-second">0.527<span class="v4-sr"> (second best)</span></td><td data-m="fvd" class="is-second">587.45<span class="v4-sr"> (second best)</span></td><td data-m="fid">67.11</td></tr>
+<tr data-who="viewpoint"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>ViewPoint</th><td data-m="psnr">10.62</td><td data-m="ssim">0.287</td><td data-m="qalign">0.148</td><td data-m="lpips">0.627</td><td data-m="fvd">1207.00</td><td data-m="fid">114.92</td></tr>
+<tr data-who="imagine360"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>Imagine360</th><td data-m="psnr">11.62</td><td data-m="ssim">0.305</td><td data-m="qalign" class="is-second">0.280<span class="v4-sr"> (second best)</span></td><td data-m="lpips">0.542</td><td data-m="fvd">751.44</td><td data-m="fid" class="is-second">63.38<span class="v4-sr"> (second best)</span></td></tr>
+<tr class="is-ours" data-who="pwp_sv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--ring is-ours" aria-hidden="true"></i>PwP (single-view)</th><td data-m="psnr" class="is-best">15.31<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.441<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.456<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.347<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">454.35<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">56.33<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="g360fv">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">360-1M · general scenes, full view<span class="v4-numbers-gh"> · every method gets a complete 360° first frame</span></span></th></tr>
+<tr data-who="genex"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>GenEx</th><td data-m="psnr" class="is-second">15.10<span class="v4-sr"> (second best)</span></td><td data-m="ssim">0.512</td><td data-m="qalign" class="is-second">0.282<span class="v4-sr"> (second best)</span></td><td data-m="lpips">0.458</td><td data-m="fvd">2131.76</td><td data-m="fid">90.79</td></tr>
+<tr data-who="evoworld"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>EvoWorld</th><td data-m="psnr">14.43</td><td data-m="ssim" class="is-second">0.519<span class="v4-sr"> (second best)</span></td><td data-m="qalign">0.267</td><td data-m="lpips">0.516</td><td data-m="fvd">2416.75</td><td data-m="fid">123.98</td></tr>
+<tr data-who="omniroam"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>OmniRoam</th><td data-m="psnr">13.87</td><td data-m="ssim">0.476</td><td data-m="qalign">0.238</td><td data-m="lpips" class="is-second">0.449<span class="v4-sr"> (second best)</span></td><td data-m="fvd" class="is-second">1648.51<span class="v4-sr"> (second best)</span></td><td data-m="fid" class="is-second">78.98<span class="v4-sr"> (second best)</span></td></tr>
+<tr class="is-ours" data-who="pwp_fv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (full-view)</th><td data-m="psnr" class="is-best">16.23<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.529<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.494<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.316<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">700.58<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">50.11<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+</table>
+</div></div>
+      </div>
+      <div class="v4-numbers-ptab" data-view="t2">
+        <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 2 · Ablation</span><span><b>Bold</b> best in each setting, as in the paper</span></p>
+        <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
+<table class="v4-table v4-numbers-t" data-t="t2">
+<caption class="v4-sr">Paper Table 2: ablation of panoramic initialization and target-domain adaptation. Cosmos: the pretrained checkpoint; PwP†: Stage I only; PwP‡: Stage II only; PwP: Stage I followed by Stage II.</caption>
+<thead><tr><th scope="col">Method</th><th scope="col" data-m="psnr">PSNR<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="ssim">SSIM<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="qalign">Q-Align<span class="v4-numbers-dir is-up" aria-hidden="true"> ↑</span><span class="v4-sr">, higher is better</span></th><th scope="col" data-m="lpips">LPIPS<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><th scope="col" data-m="fvd">FVD<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><th scope="col" data-m="fid">FID<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th></tr></thead>
+<tbody data-r="wa2">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">Waymo + Argoverse 2<span class="v4-numbers-gh"> · multi-view input, except PwP (single-view)</span></span></th></tr>
+<tr data-who="cosmos"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Cosmos <span class="v4-numbers-note">pretrained</span></th><td data-m="psnr">13.42</td><td data-m="ssim">0.327</td><td data-m="qalign">0.372</td><td data-m="lpips">0.454</td><td data-m="fvd">729.27</td><td data-m="fid">116.07</td></tr>
+<tr data-who="pwp_dag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>PwP† <span class="v4-numbers-note">Stage I only</span></th><td data-m="psnr">16.54</td><td data-m="ssim">0.450</td><td data-m="qalign">0.386</td><td data-m="lpips">0.349</td><td data-m="fvd">272.51</td><td data-m="fid">60.45</td></tr>
+<tr data-who="pwp_ddag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>PwP‡ <span class="v4-numbers-note">Stage II only</span></th><td data-m="psnr">15.80</td><td data-m="ssim">0.429</td><td data-m="qalign">0.359</td><td data-m="lpips">0.366</td><td data-m="fvd">345.37</td><td data-m="fid">70.35</td></tr>
+<tr class="is-ours" data-who="pwp_sv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--ring is-ours" aria-hidden="true"></i>PwP (single-view)</th><td data-m="psnr">16.72</td><td data-m="ssim">0.476</td><td data-m="qalign">0.379</td><td data-m="lpips">0.319</td><td data-m="fvd">417.14</td><td data-m="fid">64.18</td></tr>
+<tr class="is-ours" data-who="pwp_mv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (multi-view)</th><td data-m="psnr" class="is-best">19.67<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.549<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.387<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.294<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">256.02<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">58.96<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="nus">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">nuScenes<span class="v4-numbers-gh"> · multi-view input, except PwP (single-view)</span></span></th></tr>
+<tr data-who="cosmos"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Cosmos <span class="v4-numbers-note">pretrained</span></th><td data-m="psnr">14.40</td><td data-m="ssim">0.400</td><td data-m="qalign">0.348</td><td data-m="lpips">0.487</td><td data-m="fvd">609.74</td><td data-m="fid">94.07</td></tr>
+<tr data-who="pwp_dag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>PwP† <span class="v4-numbers-note">Stage I only</span></th><td data-m="psnr">16.67</td><td data-m="ssim">0.406</td><td data-m="qalign">0.381</td><td data-m="lpips">0.392</td><td data-m="fvd">370.15</td><td data-m="fid">61.10</td></tr>
+<tr data-who="pwp_ddag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>PwP‡ <span class="v4-numbers-note">Stage II only</span></th><td data-m="psnr">15.71</td><td data-m="ssim">0.397</td><td data-m="qalign">0.366</td><td data-m="lpips">0.412</td><td data-m="fvd">343.58</td><td data-m="fid">65.20</td></tr>
+<tr class="is-ours" data-who="pwp_sv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--ring is-ours" aria-hidden="true"></i>PwP (single-view)</th><td data-m="psnr">17.12</td><td data-m="ssim">0.425</td><td data-m="qalign">0.371</td><td data-m="lpips">0.384</td><td data-m="fvd">526.59</td><td data-m="fid">60.46</td></tr>
+<tr class="is-ours" data-who="pwp_mv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP (multi-view)</th><td data-m="psnr" class="is-best">18.49<span class="v4-sr"> (best)</span></td><td data-m="ssim" class="is-best">0.494<span class="v4-sr"> (best)</span></td><td data-m="qalign" class="is-best">0.385<span class="v4-sr"> (best)</span></td><td data-m="lpips" class="is-best">0.315<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">303.83<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">55.84<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+<tbody data-r="d360fv">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">360-1M · driving scenes<span class="v4-numbers-gh"> · every method gets a complete 360° first frame</span></span></th></tr>
+<tr data-who="cosmos"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Cosmos <span class="v4-numbers-note">pretrained</span></th><td data-m="psnr">14.31</td><td data-m="ssim">0.497</td><td data-m="qalign">0.381</td><td data-m="lpips">0.443</td><td data-m="fvd">1090.28</td><td data-m="fid">90.96</td></tr>
+<tr data-who="pwp_dag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>PwP† <span class="v4-numbers-note">Stage I only</span></th><td data-m="psnr" class="is-best">17.31<span class="v4-sr"> (best)</span></td><td data-m="ssim">0.587</td><td data-m="qalign" class="is-best">0.436<span class="v4-sr"> (best)</span></td><td data-m="lpips">0.271</td><td data-m="fvd" class="is-best">497.00<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">31.41<span class="v4-sr"> (best)</span></td></tr>
+<tr data-who="pwp_ddag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>PwP‡ <span class="v4-numbers-note">Stage II only</span></th><td data-m="psnr">17.10</td><td data-m="ssim" class="is-best">0.603<span class="v4-sr"> (best)</span></td><td data-m="qalign">0.408</td><td data-m="lpips">0.289</td><td data-m="fvd">926.41</td><td data-m="fid">44.13</td></tr>
+<tr class="is-ours" data-who="pwp_fv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP</th><td data-m="psnr">17.22</td><td data-m="ssim">0.590</td><td data-m="qalign">0.435</td><td data-m="lpips" class="is-best">0.268<span class="v4-sr"> (best)</span></td><td data-m="fvd">521.60</td><td data-m="fid">32.54</td></tr>
+</tbody>
+<tbody data-r="g360fv">
+<tr class="is-group"><th scope="rowgroup" colspan="7"><span class="v4-numbers-gt">360-1M · general scenes<span class="v4-numbers-gh"> · every method gets a complete 360° first frame</span></span></th></tr>
+<tr data-who="cosmos"><th scope="row"><i class="v4-numbers-g v4-numbers-g--circle" aria-hidden="true"></i>Cosmos <span class="v4-numbers-note">pretrained</span></th><td data-m="psnr">15.23</td><td data-m="ssim">0.496</td><td data-m="qalign">0.430</td><td data-m="lpips">0.384</td><td data-m="fvd">1118.86</td><td data-m="fid">81.94</td></tr>
+<tr data-who="pwp_dag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>PwP† <span class="v4-numbers-note">Stage I only</span></th><td data-m="psnr" class="is-best">16.31<span class="v4-sr"> (best)</span></td><td data-m="ssim">0.520</td><td data-m="qalign" class="is-best">0.500<span class="v4-sr"> (best)</span></td><td data-m="lpips">0.323</td><td data-m="fvd">717.43</td><td data-m="fid">51.25</td></tr>
+<tr data-who="pwp_ddag"><th scope="row"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>PwP‡ <span class="v4-numbers-note">Stage II only</span></th><td data-m="psnr">15.97</td><td data-m="ssim">0.521</td><td data-m="qalign">0.450</td><td data-m="lpips">0.333</td><td data-m="fvd">915.08</td><td data-m="fid">56.96</td></tr>
+<tr class="is-ours" data-who="pwp_fv"><th scope="row"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP</th><td data-m="psnr">16.23</td><td data-m="ssim" class="is-best">0.529<span class="v4-sr"> (best)</span></td><td data-m="qalign">0.494</td><td data-m="lpips" class="is-best">0.316<span class="v4-sr"> (best)</span></td><td data-m="fvd" class="is-best">700.58<span class="v4-sr"> (best)</span></td><td data-m="fid" class="is-best">50.11<span class="v4-sr"> (best)</span></td></tr>
+</tbody>
+</table>
+</div></div>
+      </div>
+      <div class="v4-numbers-ptab" data-view="t3">
+        <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 3 · Camera path</span><span><b>Bold</b> best, as in the paper · lower is better for every metric · translation errors in % of the reference path length</span></p>
+        <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
+<table class="v4-table v4-numbers-t v4-numbers-t--cam" data-t="t3">
+<caption class="v4-sr">Paper Table 3: camera trajectory accuracy on 360-1M driving scenes with full-view input; translation errors in percent of the reference path length; lower is better for every metric.</caption>
+<thead><tr><th scope="col">Metric</th><th scope="col" data-who="evoworld"><i class="v4-numbers-g v4-numbers-g--square" aria-hidden="true"></i>EvoWorld</th><th scope="col" data-who="omniroam"><i class="v4-numbers-g v4-numbers-g--tri" aria-hidden="true"></i>OmniRoam</th><th scope="col" data-who="pwp_fv" class="is-ours"><i class="v4-numbers-g v4-numbers-g--dot is-ours" aria-hidden="true"></i>PwP</th></tr></thead>
+<tbody data-r="d360">
+<tr class="is-group"><th scope="rowgroup" colspan="4"><span class="v4-numbers-gt">360-1M · driving scenes<span class="v4-numbers-gh"> · every method gets a complete 360° first frame</span></span></th></tr>
+<tr data-m="roterr"><th scope="row">RotErr (°)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="roterr" data-who="evoworld">7.22</td><td data-m="roterr" data-who="omniroam">2.64</td><td data-m="roterr" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">1.01<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="transerr"><th scope="row">TransErr (%)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="transerr" data-who="evoworld">21.71</td><td data-m="transerr" data-who="omniroam">5.17</td><td data-m="transerr" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">2.09<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="ate"><th scope="row">ATE (%)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="ate" data-who="evoworld">10.11</td><td data-m="ate" data-who="omniroam">2.04</td><td data-m="ate" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">1.33<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="rpe_t_1"><th scope="row">RPE-t<sub>δ=1</sub> (%)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="rpe_t_1" data-who="evoworld">3.59</td><td data-m="rpe_t_1" data-who="omniroam">1.50</td><td data-m="rpe_t_1" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">0.85<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="rpe_r_1"><th scope="row">RPE-r<sub>δ=1</sub> (°)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="rpe_r_1" data-who="evoworld">1.02</td><td data-m="rpe_r_1" data-who="omniroam">0.36</td><td data-m="rpe_r_1" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">0.24<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="rpe_t_8"><th scope="row">RPE-t<sub>δ=8</sub> (%)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="rpe_t_8" data-who="evoworld">17.13</td><td data-m="rpe_t_8" data-who="omniroam">4.56</td><td data-m="rpe_t_8" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">2.28<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="rpe_r_8"><th scope="row">RPE-r<sub>δ=8</sub> (°)<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="rpe_r_8" data-who="evoworld">3.72</td><td data-m="rpe_r_8" data-who="omniroam">1.82</td><td data-m="rpe_r_8" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">0.71<span class="v4-sr"> (best)</span></td></tr>
+<tr data-m="cammc"><th scope="row">CamMC<span class="v4-numbers-dir is-down" aria-hidden="true"> ↓</span><span class="v4-sr">, lower is better</span></th><td data-m="cammc" data-who="evoworld">7.58</td><td data-m="cammc" data-who="omniroam">2.26</td><td data-m="cammc" data-who="pwp_fv" class="is-best is-ours v4-numbers-ours">0.86<span class="v4-sr"> (best)</span></td></tr>
+</tbody></table>
+</div></div>
+      </div>
+        </div>
+      </div>
+      <figcaption class="v4-slate" id="numbers-fig-cap"><span class="v4-numbers-slate"><b>Table 1</b> · Against baselines · values as printed in the paper</span><span class="v4-slate__r v4-numbers-hint"></span></figcaption>
+      <p class="v4-sr v4-numbers-live" aria-live="polite"></p>
+    </figure>
+  </div>
+</section>
+
+<section id="why" class="v4-scene" aria-labelledby="why-h" data-v4-title="Why it works">
+  <div class="v4-frame v4-why">
+    <div class="v4-grid12 v4-why-top">
+      <h2 class="v4-head v4-why-head" id="why-h" data-v4-words>Why learn the sphere <em>first?</em></h2>
+      <p class="v4-say v4-why-say v4-rise">PwP (Stage&nbsp;I&nbsp;+&nbsp;II) is best on every metric on Waymo&nbsp;+ Argoverse&nbsp;2 and nuScenes.</p>
+    </div>
+    <figure class="v4-why-fig" id="why-fig" data-v4-keys tabindex="-1" aria-label="One nuScenes night clip, the same frame from four models">
+      <div class="v4-why-run">
+      <div class="v4-why-matrix">
+        <div class="v4-screen__box v4-why-panes">
+          <div class="v4-why-pane" data-cell="cosmos">
+            <div class="v4-gate v4-grain">
+              <canvas width="1024" height="512" role="img" aria-label="Cosmos, the pretrained checkpoint without further training: its 360-degree output, same frame as the other three panels"></canvas>
+              <span class="v4-why-chip"><b>Cosmos</b> <span class="v4-why-q">pretrained</span></span>
+            </div>
+          </div>
+          <div class="v4-why-pane" data-cell="stage1">
+            <div class="v4-gate v4-grain">
+              <canvas width="1024" height="512" role="img" aria-label="PwP†, trained with Stage I only: its 360-degree output, same frame"></canvas>
+              <span class="v4-why-chip"><b>PwP†</b> <span class="v4-why-q">Stage I only</span></span>
+            </div>
+          </div>
+          <div class="v4-why-pane" data-cell="direct">
+            <div class="v4-gate v4-grain">
+              <canvas width="1024" height="512" role="img" aria-label="PwP‡, trained with Stage II only, starting from Cosmos: its 360-degree output, same frame"></canvas>
+              <span class="v4-why-chip"><b>PwP‡</b> <span class="v4-why-q">Stage II only</span></span>
+            </div>
+          </div>
+          <div class="v4-why-pane v4-why-pane--ours" data-cell="pwp">
+            <div class="v4-gate v4-grain">
+              <canvas width="1024" height="512" role="img" aria-label="PwP, Stage I followed by Stage II: its 360-degree output, same frame"></canvas>
+              <span class="v4-why-chip"><b>PwP</b> <span class="v4-why-q">Stage I + II</span></span>
+            </div>
+          </div>
+          <span class="v4-marks" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="v4-stickbar v4-why-bar">
+        <div class="v4-transport v4-why-transport">
+          <button class="v4-play" type="button" aria-label="Play"></button>
+          <input class="v4-scrub" type="range" min="0" max="91" step="any" value="0" aria-label="Playback position">
+        </div>
+      </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+
+<section id="cite" class="v4-scene" aria-labelledby="cite-h" data-v4-title="Cite">
+  <div class="v4-frame v4-cite">
+    <h2 class="v4-head v4-cite-head" id="cite-h">Citation</h2>
+    <div class="v4-cite-plate v4-rise">
+      <button class="v4-btn v4-cite-copy" type="button"><span class="v4-cite-copy__t">Copy</span></button>
+      <pre class="v4-cite-bib"><span class="v4-cite-l">@article{lu2026pwp,</span><span class="v4-cite-l">  title   = {{PwP}: Panoramas without Panoramas -- Camera-Controlled {360$^\circ$} Video from Any View via Perspective-Only Adaptation},</span><span class="v4-cite-l">  author  = {Lu, Louison and Pan, Qi and Chen, Ting-Hsuan and Huang, Xinyu and He, Wenbin and Zhang, Hengyuan and Wu, Cho-Ying and Wang, Yue and Ren, Liu},</span><span class="v4-cite-l">  journal = {arXiv preprint},</span><span class="v4-cite-l">  year    = {2026}</span><span class="v4-cite-l">}</span></pre>
+      <p class="v4-small v4-cite-note" aria-live="polite"><span class="v4-cite-status"></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="v4-end">
+  <div class="v4-frame v4-end__row">
+    <span class="v4-end__name">PwP · Panoramas without Panoramas</span>
+    <a href="#top">Back to the film</a>
+  </div>
+</footer>
+
+<nav class="v4-reel is-away" id="v4-reel" aria-label="Scenes">
+  <ol class="v4-reel__list">
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#showcase"><span class="v4-reel__name">360° results</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#inside"><span class="v4-reel__name">Step inside</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#camctl"><span class="v4-reel__name">Camera control</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#versus"><span class="v4-reel__name">Versus</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#numbers"><span class="v4-reel__name">Numbers</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#why"><span class="v4-reel__name">Why it works</span></a></li>
+    <li class="v4-reel__seg"><a class="v4-reel__a" href="#cite"><span class="v4-reel__name">Cite</span></a></li>
+  </ol>
+</nav>
+</body>
+</html>
