@@ -750,3 +750,33 @@ html.v4-js:not(.v4-reduced) .v4-grain::after { animation: v4-grain 0.8s steps(4)
   .v4-reel, .v4-skip, .v4-film__ui { display: none; }
   .v4-stickbar { position: static; }
 }
+
+/* Text editing comparison */
+.v4-textedit-grid { align-items: start; }
+.v4-textedit-head, .v4-textedit-say { grid-column: 1 / -1; }
+.v4-textedit-head { margin-bottom: var(--v4-s3); }
+.v4-textedit-say { margin-bottom: var(--v4-s5); }
+.v4-textedit-screen { grid-column: 1 / span 8; grid-row: auto; }
+.v4-textedit-side { grid-column: 9 / -1; display: grid; gap: var(--v4-s4); min-width: 0; }
+.v4-textedit-gate .v4-textedit-edit { clip-path: inset(0 0 0 var(--v4-camctl-cut)); }
+.v4-textedit-tag-right { left: auto; right: 10px; }
+@media (max-width: 1099px) {
+  .v4-textedit-screen, .v4-textedit-side { grid-column: 1 / -1; grid-row: auto; }
+  .v4-textedit-side { margin-top: var(--v4-s5); }
+}
+#textedit .v4-textedit-screen { grid-column: 1 / span 8; grid-row: 3; }
+#textedit .v4-textedit-side { grid-column: 9 / -1; grid-row: 3; }
+@media (max-width: 1099px) {
+  #textedit .v4-textedit-screen { grid-column: 1 / -1; grid-row: 3; }
+  #textedit .v4-textedit-side { grid-column: 1 / -1; grid-row: 4; }
+}
+/* side column: prompt above, buttons on the video's bottom edge (padding set in scene-textedit.js);
+   buttons in equal thirds at the camera-control path size */
+#textedit .v4-textedit-side { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--v4-s4); }
+.v4-textedit-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v4-textedit-switch > button { min-height: 56px; padding: 8px 10px; justify-content: center; }
+@media (min-width: 1100px) { .v4-textedit-switch > button { min-height: 50px; } }
+@media (max-width: 1099px) { #textedit .v4-textedit-side { align-self: start; justify-content: flex-start; } }
+/* the edit prompt reads as the subject of the side column: larger, the changed words in the accent */
+#textedit .v4-textedit-prompt { font-size: 17px; line-height: 1.5; color: var(--v4-ink-2); max-width: 46ch; }
+.v4-textedit-added { background: none; color: var(--v4-accent); font-weight: 600; }

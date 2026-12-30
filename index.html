@@ -23,6 +23,7 @@
 <script src="data/teaser.js" defer></script>
 <script src="data/showcase-reel.js" defer></script>
 <script src="data/camctl.js" defer></script>
+<script src="data/textedit.js" defer></script>
 <script src="data/camctl-stage.js" defer></script>
 <script src="data/look.js" defer></script>
 <script src="data/proof.js" defer></script>
@@ -30,6 +31,7 @@
 <script src="js/v4-film.js" defer></script>
 <script src="js/showcase-reel.js" defer></script>
 <script src="js/scene-input.js" defer></script>
+<script src="js/scene-textedit.js" defer></script>
 <script src="js/scene-look.js" defer></script>
 <script src="js/scene-proof.js" defer></script>
 </head>
@@ -229,6 +231,37 @@
           <div class="v4-switch v4-camctl-paths" role="radiogroup" aria-label="Camera path"></div>
           <p class="v4-small v4-camctl-note" aria-live="polite"></p>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="textedit" class="v4-scene" aria-labelledby="textedit-h" data-v4-title="Text editing">
+  <div class="v4-frame v4-grid12 v4-textedit-grid">
+    <h2 class="v4-head v4-textedit-head" id="textedit-h" data-v4-words>Change the scene with <em>words.</em></h2>
+    <p class="v4-say v4-textedit-say">Same first frame and camera path; only the prompt changes.</p>
+    <figure class="v4-screen v4-camctl-screen has-ctl v4-textedit-screen" data-v4-keys tabindex="-1" aria-label="Text editing player">
+      <div class="v4-screen__box">
+        <div class="v4-gate v4-camctl-gate v4-textedit-gate">
+          <video class="v4-textedit-gt" data-src="videos/textedit/scene_01/gt.mp4" poster="img/textedit/scene_01/gt.jpg" muted playsinline preload="none" aria-label="Ground truth"></video>
+          <video class="v4-textedit-edit" data-src="videos/textedit/scene_01/cloudy.mp4" poster="img/textedit/scene_01/cloudy.jpg" muted playsinline preload="none" aria-label="Edited video"></video>
+          <p class="v4-camctl-tag v4-textedit-tag-left"><i class="v4-sw v4-sw--given" aria-hidden="true"></i><b>Ground truth</b></p>
+          <p class="v4-camctl-tag v4-camctl-tag--out v4-textedit-tag-right"><i class="v4-sw v4-sw--gen" aria-hidden="true"></i><span><b>PwP</b> · <span class="v4-textedit-name">Cloudy</span></span></p>
+          <div class="v4-camctl-cut"><button class="v4-camctl-knob" type="button" role="slider" aria-label="Divider: ground truth on the left, edited video on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="divider at 50 percent"><svg viewBox="0 0 20 12" aria-hidden="true" focusable="false"><path d="M6.5 1.5L1.5 6l5 4.5M13.5 1.5l5 4.5-5 4.5"/></svg></button></div>
+        </div>
+        <span class="v4-marks" aria-hidden="true"></span>
+      </div>
+      <div class="v4-transport v4-camctl-tp">
+        <button class="v4-play" type="button" aria-label="Play"></button>
+        <input class="v4-scrub" type="range" min="0" max="92" value="0" aria-label="Playback position">
+      </div>
+    </figure>
+    <div class="v4-textedit-side">
+      <p class="v4-small v4-textedit-prompt" aria-live="polite"></p>
+      <div class="v4-switch v4-textedit-switch" role="radiogroup" aria-label="Text edit">
+        <button type="button" role="radio" aria-checked="true" data-edit="cloudy">Cloudy</button>
+        <button type="button" role="radio" aria-checked="false" data-edit="snowy">Snowy</button>
+        <button type="button" role="radio" aria-checked="false" data-edit="autumn">Autumn</button>
       </div>
     </div>
   </div>
