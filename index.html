@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self' https://cloud.umami.is; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -34,6 +34,8 @@
 <script src="js/scene-textedit.js?v=20261229" defer></script>
 <script src="js/scene-look.js" defer></script>
 <script src="js/scene-proof.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b339f1d3-5a6d-4c25-8967-075b50ad2e84" data-domains="pwp-360.github.io"></script>
+<script defer src="js/track.js?v=1" data-sections="auto"></script>
 </head>
 <body>
 <a class="v4-skip" href="#showcase">Skip the film</a>
@@ -43,7 +45,7 @@
     <h1 class="v4-title" id="v4-title"><span class="v4-sr">PwP: </span><span class="v4-title__w v4-title__w--gen">Panoramas</span> <span class="v4-title__with">without</span> <span class="v4-title__w v4-title__w--given">Panoramas</span></h1>
 
     <div class="v4-people">
-      <ul class="v4-people__names" aria-label="Authors"><li><a href="https://louisonlu.github.io/" target="_blank" rel="noopener">Louison Lu</a><sup>1*</sup></li><li><a href="https://www.linkedin.com/in/qi-pan-179050384/" target="_blank" rel="noopener">Qi Pan</a><sup>1*</sup></li><li><a href="https://koi953215.github.io/" target="_blank" rel="noopener">Ting-Hsuan Chen</a><sup>1*‡</sup></li><li><a href="https://scholar.google.com/citations?user=cL4bNBwAAAAJ" target="_blank" rel="noopener">Xinyu Huang</a><sup>2</sup></li><li><a href="https://hewenbin.github.io/" target="_blank" rel="noopener">Wenbin He</a><sup>2</sup></li><li><a href="https://henryzhangzhy.github.io/" target="_blank" rel="noopener">Hengyuan Zhang</a><sup>2</sup></li><li><a href="https://choyingw.github.io/" target="_blank" rel="noopener">Cho-Ying Wu</a><sup>2<span class="v4-sec">§</span></sup></li><li><a href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>1</sup></li><li><a href="https://www.liu-ren.com/" target="_blank" rel="noopener">Liu Ren</a><sup>2</sup></li></ul>
+      <ul class="v4-people__names" aria-label="Authors"><li><a href="https://louisonlu.github.io/" target="_blank" rel="noopener">Louison Lu</a><sup>1*</sup></li><li><a href="https://www.linkedin.com/in/qi-pan-179050384/" target="_blank" rel="noopener">Qi Pan</a><sup>1*</sup></li><li><a data-track-link="author" href="https://koi953215.github.io/" target="_blank" rel="noopener">Ting-Hsuan Chen</a><sup>1*‡</sup></li><li><a href="https://scholar.google.com/citations?user=cL4bNBwAAAAJ" target="_blank" rel="noopener">Xinyu Huang</a><sup>2</sup></li><li><a data-track-link="author" href="https://hewenbin.github.io/" target="_blank" rel="noopener">Wenbin He</a><sup>2</sup></li><li><a data-track-link="author" href="https://henryzhangzhy.github.io/" target="_blank" rel="noopener">Hengyuan Zhang</a><sup>2</sup></li><li><a data-track-link="author" href="https://choyingw.github.io/" target="_blank" rel="noopener">Cho-Ying Wu</a><sup>2<span class="v4-sec">§</span></sup></li><li><a data-track-link="author" href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>1</sup></li><li><a data-track-link="author" href="https://www.liu-ren.com/" target="_blank" rel="noopener">Liu Ren</a><sup>2</sup></li></ul>
       <p class="v4-people__roles"><span><sup>*</sup>Equal contribution</span><span><sup>‡</sup>Project lead</span><span><sup><span class="v4-sec">§</span></sup>Project supervisor</span></p>
       <ul class="v4-people__orgs" aria-label="Affiliations">
         <li><sup>1</sup><img src="img/logos/usc.svg" alt="University of Southern California" class="v4-org v4-org--usc" width="274" height="59"></li>
@@ -56,7 +58,7 @@
     </div>
 
     <p class="v4-legend" aria-hidden="true"><span><i class="v4-sw v4-sw--gen"></i>PwP’s output</span><span><i class="v4-sw v4-sw--given"></i>camera input</span></p>
-    <figure class="v4-screen v4-film" id="film" tabindex="-1" aria-label="Teaser film">
+    <figure class="v4-screen v4-film" id="film" data-track-widget="teaser" tabindex="-1" aria-label="Teaser film">
       <div class="v4-screen__box">
         <div class="v4-gate">
           <video disablepictureinpicture class="v4-film__video" data-src="videos/teaser/pwp_teaser.mp4" poster="img/teaser/poster.jpg" width="1920" height="1080" muted playsinline loop preload="none" aria-label="Teaser film, muted: a panoramic prior from scarce 360° video, adaptation from perspective cameras only, then a complete 360° video from any view."></video>
@@ -82,7 +84,7 @@
 
 <main id="main">
 
-<section id="showcase" class="v4-scene v4-showcase" aria-labelledby="showcase-h" data-v4-title="360° results">
+<section id="showcase" data-track-widget="showcase" class="v4-scene v4-showcase" aria-labelledby="showcase-h" data-v4-title="360° results">
   <div class="v4-showcase-stage">
     <div class="v4-showcase-plate">
       <h2 class="v4-head v4-showcase-head" id="showcase-h" data-v4-words><span class="v4-showcase-l">All 360°.</span> <span class="v4-showcase-l">All by <em>PwP.</em></span></h2>
@@ -116,7 +118,7 @@
     </div>
 
     <div class="v4-showcase-row" data-row="1" role="group" aria-label="360° videos, second row"><div class="v4-showcase-track"></div></div>
-    <div class="v4-showcase-srcbox" aria-hidden="true"><video disablepictureinpicture class="v4-showcase-tilesrc" muted playsinline loop preload="none"></video></div>
+    <div class="v4-showcase-srcbox" aria-hidden="true"><video disablepictureinpicture class="v4-showcase-tilesrc" data-track-video="ignore" muted playsinline loop preload="none"></video></div>
   </div>
 
   <div class="v4-frame v4-showcase-gridwrap" hidden>
@@ -149,7 +151,7 @@
   </dialog>
 </section>
 
-<section id="inside" class="v4-scene" aria-labelledby="inside-h" data-v4-title="Step inside">
+<section id="inside" data-track-widget="inside" class="v4-scene" aria-labelledby="inside-h" data-v4-title="Step inside">
   <div class="v4-frame v4-inside">
     <div class="v4-inside-top">
       <h2 class="v4-head v4-inside-head" id="inside-h" data-v4-words><span class="v4-inside-line">Step inside.</span> <span class="v4-inside-line"><em>Drag</em> to look around.</span></h2>
@@ -191,7 +193,7 @@
   <div class="v4-inside-strip" role="radiogroup" aria-label="360° video"></div>
 </section>
 
-<section id="camctl" class="v4-scene" aria-labelledby="camctl-h" data-v4-title="Camera control">
+<section id="camctl" data-track-widget="camctl" class="v4-scene" aria-labelledby="camctl-h" data-v4-title="Camera control">
   <div class="v4-pin v4-camctl-run" id="camctl-run">
     <div class="v4-pin__stage v4-camctl-stage">
       <div class="v4-frame v4-grid12 v4-camctl-grid">
@@ -236,7 +238,7 @@
   </div>
 </section>
 
-<section id="textedit" class="v4-scene" aria-labelledby="textedit-h" data-v4-title="Text editing">
+<section id="textedit" data-track-widget="textedit" data-track-video="manual" class="v4-scene" aria-labelledby="textedit-h" data-v4-title="Text editing">
   <div class="v4-frame v4-grid12 v4-textedit-grid">
     <h2 class="v4-head v4-textedit-head" id="textedit-h" data-v4-words>Change the scene with <em>words.</em></h2>
     <p class="v4-say v4-textedit-say">Same first frame and camera path; only the prompt changes.</p>
@@ -252,7 +254,7 @@
         <span class="v4-marks" aria-hidden="true"></span>
       </div>
       <div class="v4-transport v4-camctl-tp">
-        <button class="v4-play" type="button" aria-label="Play"></button>
+        <button class="v4-play" data-track-play type="button" aria-label="Play"></button>
         <input class="v4-scrub" type="range" min="0" max="92" value="0" aria-label="Playback position">
       </div>
     </figure>
@@ -267,7 +269,7 @@
   </div>
 </section>
 
-<section id="versus" class="v4-scene" aria-labelledby="versus-h" data-v4-title="Versus">
+<section id="versus" data-track-widget="versus" class="v4-scene" aria-labelledby="versus-h" data-v4-title="Versus">
   <div class="v4-frame">
     <div class="v4-grid12 v4-versus-top">
       <h2 class="v4-head v4-versus-head" id="versus-h" data-v4-words>Against the baselines, <em>frame by frame.</em></h2>
@@ -299,7 +301,7 @@
   </div>
 </section>
 
-<section id="numbers" class="v4-scene" aria-labelledby="numbers-h" data-v4-title="Numbers">
+<section id="numbers" data-track-widget="numbers" class="v4-scene" aria-labelledby="numbers-h" data-v4-title="Numbers">
   <div class="v4-frame v4-numbers">
     <div class="v4-grid12 v4-numbers-intro">
       <h2 class="v4-head v4-numbers-head" id="numbers-h" data-v4-words>Ahead of the baselines, even from <em>one view.</em></h2>
@@ -308,9 +310,9 @@
     <figure class="v4-numbers-fig" id="numbers-fig" aria-labelledby="numbers-fig-cap">
       <div class="v4-numbers-top">
         <div class="v4-numbers-views" role="tablist" aria-label="Paper table" hidden>
-          <button type="button" role="tab" id="numbers-v-t1" aria-selected="true" aria-controls="numbers-stage" data-view="t1">Against baselines <span class="v4-numbers-views__no">Table 1</span></button>
-          <button type="button" role="tab" id="numbers-v-t2" aria-selected="false" aria-controls="numbers-stage" data-view="t2" tabindex="-1">Ablation <span class="v4-numbers-views__no">Table 2</span></button>
-          <button type="button" role="tab" id="numbers-v-t3" aria-selected="false" aria-controls="numbers-stage" data-view="t3" tabindex="-1">Camera path <span class="v4-numbers-views__no">Table 3</span></button>
+          <button type="button" role="tab" id="numbers-v-t1" data-track-widget="numbers_t1" aria-selected="true" aria-controls="numbers-stage" data-view="t1">Against baselines <span class="v4-numbers-views__no">Table 1</span></button>
+          <button type="button" role="tab" id="numbers-v-t2" data-track-widget="numbers_t2" aria-selected="false" aria-controls="numbers-stage" data-view="t2" tabindex="-1">Ablation <span class="v4-numbers-views__no">Table 2</span></button>
+          <button type="button" role="tab" id="numbers-v-t3" data-track-widget="numbers_t3" aria-selected="false" aria-controls="numbers-stage" data-view="t3" tabindex="-1">Camera path <span class="v4-numbers-views__no">Table 3</span></button>
           <span class="v4-numbers-views__ink" aria-hidden="true"></span>
         </div>
         <div class="v4-switch v4-numbers-mode" role="radiogroup" aria-label="Show the numbers as" hidden>
@@ -326,7 +328,7 @@
       <div class="v4-numbers-stage" id="numbers-stage" role="tabpanel" aria-labelledby="numbers-v-t1">
         <div class="v4-numbers-chart" hidden></div>
         <div class="v4-numbers-paper" id="numbers-paper">
-      <div class="v4-numbers-ptab" data-view="t1">
+      <div class="v4-numbers-ptab" data-view="t1" data-track-widget="numbers_t1">
         <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 1 · Against baselines</span><span><b>Bold</b> best in each setting · <u>underline</u> second best, as in the paper</span></p>
         <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
 <table class="v4-table v4-numbers-t" data-t="t1">
@@ -372,7 +374,7 @@
 </table>
 </div></div>
       </div>
-      <div class="v4-numbers-ptab" data-view="t2">
+      <div class="v4-numbers-ptab" data-view="t2" data-track-widget="numbers_t2">
         <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 2 · Ablation</span><span><b>Bold</b> best in each setting, as in the paper</span></p>
         <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
 <table class="v4-table v4-numbers-t" data-t="t2">
@@ -411,7 +413,7 @@
 </table>
 </div></div>
       </div>
-      <div class="v4-numbers-ptab" data-view="t3">
+      <div class="v4-numbers-ptab" data-view="t3" data-track-widget="numbers_t3">
         <p class="v4-small v4-numbers-legend"><span class="v4-numbers-legend__t">Table 3 · Camera path</span><span><b>Bold</b> best, as in the paper · lower is better for every metric · translation errors in % of the reference path length</span></p>
         <div class="v4-numbers-tw"><span class="v4-numbers-more" aria-hidden="true">scroll sideways →</span><div class="v4-tablewrap">
 <table class="v4-table v4-numbers-t v4-numbers-t--cam" data-t="t3">
@@ -438,7 +440,7 @@
   </div>
 </section>
 
-<section id="why" class="v4-scene" aria-labelledby="why-h" data-v4-title="Why it works">
+<section id="why" data-track-widget="why" class="v4-scene" aria-labelledby="why-h" data-v4-title="Why it works">
   <div class="v4-frame v4-why">
     <div class="v4-grid12 v4-why-top">
       <h2 class="v4-head v4-why-head" id="why-h" data-v4-words>Why learn the sphere <em>first?</em></h2>
@@ -491,7 +493,7 @@
   <div class="v4-frame v4-cite">
     <h2 class="v4-head v4-cite-head" id="cite-h">Citation</h2>
     <div class="v4-cite-plate v4-rise">
-      <button class="v4-btn v4-cite-copy" type="button"><span class="v4-cite-copy__t">Copy</span></button>
+      <button class="v4-btn v4-cite-copy" type="button" data-track-click="bibtex_copy"><span class="v4-cite-copy__t">Copy</span></button>
       <pre class="v4-cite-bib"><span class="v4-cite-l">@article{lu2026pwp,</span><span class="v4-cite-l">  title   = {{PwP}: Panoramas without Panoramas -- Camera-Controlled {360$^\circ$} Video from Any View via Perspective-Only Adaptation},</span><span class="v4-cite-l">  author  = {Lu, Louison and Pan, Qi and Chen, Ting-Hsuan and Huang, Xinyu and He, Wenbin and Zhang, Hengyuan and Wu, Cho-Ying and Wang, Yue and Ren, Liu},</span><span class="v4-cite-l">  journal = {arXiv preprint arXiv:2612.46997},</span><span class="v4-cite-l">  year    = {2026}</span><span class="v4-cite-l">}</span></pre>
       <p class="v4-small v4-cite-note" aria-live="polite"><span class="v4-cite-status"></span></p>
     </div>
@@ -503,6 +505,7 @@
 <footer class="v4-end">
   <div class="v4-frame v4-end__row">
     <span class="v4-end__name">PwP · Panoramas without Panoramas</span>
+    <span class="v4-end__note">Cookieless analytics (Umami); no personal data is collected.</span>
     <a href="#top">Back to the film</a>
   </div>
 </footer>
